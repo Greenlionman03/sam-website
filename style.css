@@ -12,7 +12,7 @@
   --focus:#174f9c;
   --shadow:0 12px 32px rgba(46,30,64,.12);
   --bg-image:url("test.jpg");
-  --bg-scrim:rgba(232,221,247,.78);
+  --bg-scrim:transparent;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -20,243 +20,35 @@ body{
   margin:0;
   position:relative;
   min-height:100vh;
-  background-color:var(--lavender);
+  background-color:transparent;
   color:var(--ink);
   font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   line-height:1.65;
 }
-/* Static full-screen background replacing the purple gradient across all pages */
+/* Static full-screen background showing test.jpg cleanly across all pages */
 body::before{
   content:"";
   position:fixed;
   inset:0;
   z-index:-1;
   pointer-events:none;
-  background-image:
-    linear-gradient(135deg,var(--bg-scrim),var(--bg-scrim)),
-    var(--bg-image);
+  background-image:var(--bg-image);
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
 }
-a{color:var(--purple-dark);text-underline-offset:.2em}
-a:hover{color:#241332}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.skip-link{position:absolute;left:1rem;top:-5rem;background:#fff;color:#111;padding:.7rem 1rem;z-index:200}
-.skip-link:focus{top:1rem}
-.site-header{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding:1rem clamp(1rem,5vw,4rem);background:rgba(248,243,252,.96);border-bottom:2px solid var(--purple);position:sticky;top:0;z-index:20;box-shadow:0 4px 18px rgba(50,30,70,.08)}
-.brand{font-weight:850;letter-spacing:.08em;text-decoration:none;color:var(--ink);font-size:.95rem}
-.brand-mark{color:var(--purple);margin-right:.45rem}
-.nav-list{display:flex;list-style:none;gap:1rem;margin:0;padding:0;flex-wrap:wrap}
-.nav-list a{font-weight:700;text-decoration:none;padding:.35rem .25rem}
-.nav-list a[aria-current=page]{border-bottom:3px solid var(--purple);color:var(--ink)}
-button,.button-link{font:inherit}
-.theme-toggle{border:1px solid var(--purple);background:transparent;color:var(--purple-dark);border-radius:.45rem;padding:.55rem .8rem;font-weight:700;cursor:pointer}
-.theme-toggle:hover{background:var(--purple);color:white}
-main{max-width:1200px;margin:0 auto;padding:clamp(1rem,4vw,3rem)}
-.hero{padding:clamp(2rem,6vw,5rem);text-align:center;margin-top:.5rem;background:linear-gradient(130deg,rgba(255,249,230,.95),rgba(248,243,252,.95));border-top:5px solid var(--yellow)}
-.panel{background:rgba(248,243,252,.95);border:1px solid var(--border);border-radius:.8rem;box-shadow:var(--shadow)}
-.eyebrow,.file-label{color:var(--purple-dark);font-weight:800;letter-spacing:.14em;font-size:.78rem}
-.hero h1{font-size:clamp(2.3rem,6vw,4.8rem);line-height:1.1;margin:.5rem 0 1rem}
-.hero h1 span{color:var(--purple)}
-.lead{max-width:700px;margin:0 auto 1.5rem;font-size:1.15rem}
-.button-link{display:inline-block;background:var(--purple-dark);color:#fff;border:2px solid var(--purple-dark);border-radius:.5rem;padding:.75rem 1.2rem;font-weight:800;text-decoration:none;cursor:pointer}
-.button-link:hover:not(:disabled){background:transparent;color:var(--purple-dark)}
-.button-link:disabled{opacity:.45;cursor:not-allowed}
-.content-section{padding:3rem 0}
-.section-heading{margin-bottom:1.3rem}
-.section-heading h2,.page-intro h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;margin:.2rem 0}
-.section-heading p{color:var(--muted);max-width:800px}
-.two-column{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
-.terminal{padding:1.4rem;background:#2a2234;color:#f5eefb;border-color:#68418b}
-.terminal h3{color:#f5d742}
-.terminal-prompt{color:#a9e6a2}
-.note{border-left:4px solid var(--purple);padding:.7rem 1rem;background:rgba(255,255,255,.75);color:var(--muted)}
-.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.feature-card{padding:1.4rem}
-.feature-card h3{margin:.2rem 0}
-.feature-card p{color:var(--muted)}
-.feature-card a{font-weight:800}
-.character-card{display:flex;flex-direction:column;gap:.45rem}
-.character-thumb{display:block;width:100%;aspect-ratio:1 / 1;object-fit:cover;border-radius:.55rem;margin-bottom:.35rem;background:#2a2234}
-.page-intro{padding:2rem 0 1rem}
-.page-intro h1{font-size:clamp(2.2rem,5vw,4rem)}
+```[cite: 4]
 
-/* Gallery slider & cards */
-.gallery-carousel{display:grid;gap:1rem}
-.gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
-.gallery-btn{padding:.55rem 1rem}
-.gallery-status{font-weight:800;color:var(--purple-dark);background:rgba(248,243,252,.92);padding:.35rem .75rem;border-radius:.45rem;border:1px solid var(--border)}
-.gallery-viewport{overflow:hidden;border-radius:.85rem}
-.gallery-track{
-  --visible-cards:3;
-  --gap:1rem;
-  display:flex;
-  gap:var(--gap);
-  transform:translateX(0);
-  transition:transform .35s ease;
-}
-.art-card{
-  margin:0;
-  overflow:hidden;
-  flex:0 0 calc((100% - (var(--visible-cards) - 1) * var(--gap)) / var(--visible-cards));
-}
-.art-card-trigger{
-  display:block;
-  width:100%;
-  height:100%;
-  padding:0;
-  margin:0;
-  border:0;
-  background:transparent;
-  color:inherit;
-  text-align:left;
-  cursor:pointer;
-}
-.art-media{
-  position:relative;
-  display:block;
-  height:260px;
-  overflow:hidden;
-  background:#2a2234;
-}
-.art-media img{
-  display:block;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:transform .25s ease;
-}
-.art-card-trigger:hover .art-media img{transform:scale(1.03)}
-.art-badge{
-  position:absolute;
-  left:.7rem;
-  bottom:.7rem;
-  background:rgba(42,34,52,.88);
-  color:#fff;
-  font-size:.75rem;
-  font-weight:800;
-  letter-spacing:.12em;
-  padding:.25rem .55rem;
-  border-radius:.35rem;
-}
-.art-card figcaption{display:grid;gap:.25rem;padding:1rem}
-.art-card figcaption span{color:var(--muted);font-size:.9rem}
+Also check `.dark-theme` in `style.css` and set `--bg-scrim:transparent;` and `background-color:transparent;` there too if you want `test.jpg` visible without a dark purple overlay in dark mode[cite: 4].
 
-/* In-page preview modal */
-.art-modal[hidden]{display:none}
-.art-modal{
-  position:fixed;
-  inset:0;
-  z-index:100;
-  display:grid;
-  place-items:center;
-  padding:1rem;
-}
-.art-modal-backdrop{
-  position:fixed;
-  inset:0;
-  background:rgba(20,15,28,.78);
-}
-.art-modal-dialog{
-  position:relative;
-  z-index:1;
-  width:min(820px,100%);
-  max-height:90vh;
-  overflow:auto;
-  padding:1.25rem;
-}
-.art-modal-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:1rem;
-  margin-bottom:1rem;
-}
-.art-modal-header h2{margin:0;font-size:1.25rem}
-.art-modal-close{
-  border:1px solid var(--purple);
-  background:var(--purple-dark);
-  color:#fff;
-  border-radius:.45rem;
-  padding:.45rem .8rem;
-  font-weight:700;
-  cursor:pointer;
-}
-.art-modal-body{display:grid;gap:.85rem}
-.art-modal-body img{
-  display:block;
-  width:100%;
-  max-height:65vh;
-  object-fit:contain;
-  border-radius:.5rem;
-  background:#1c1624;
-}
-.art-modal-body p{margin:0;color:var(--muted)}
+### Why Your Gallery & Character Images Might Still Show Broken Icons
 
-.table-wrap{overflow-x:auto;border-radius:.7rem;box-shadow:var(--shadow)}
-table{width:100%;border-collapse:collapse;background:rgba(248,243,252,.96);min-width:650px}
-caption{text-align:left;font-weight:800;padding:1rem;background:#e8ddf7}
-th,td{padding:.9rem 1rem;border:1px solid var(--border);text-align:left}
-thead th{background:var(--purple-dark);color:white}
-tbody th{background:#eee5f7}
-.form-panel{padding:clamp(1rem,3vw,2rem);max-width:800px}
-.form-field{display:grid;gap:.4rem;margin-bottom:1.25rem}
-.form-field label{font-weight:800}
-.form-field input:not([type=checkbox]),.form-field select,.form-field textarea{width:100%;border:1px solid #756181;border-radius:.45rem;padding:.75rem;background:#fff;color:#211a2b;font:inherit}
-.form-field small{color:var(--muted)}
-.checkbox-field{display:flex;align-items:flex-start;gap:.7rem}
-.checkbox-field input{width:1.2rem;height:1.2rem;margin-top:.35rem;accent-color:var(--purple-dark)}
-.checkbox-field label{font-weight:600}
-.form-status{min-height:1.5rem;font-weight:700}
-.form-status.error{color:#9b1732}
-.form-status.success{color:#17612b}
-.site-footer{text-align:center;padding:2rem 1rem;background:#2a2234;color:#f5eefb}
-.site-footer p{margin:.2rem}
-.site-footer a{color:#f5d742}
+Looking at `gallery.html`, your gallery cards and character cards reference these image files in the same folder[cite: 2]:
+* `gus-placeholder.jpg`[cite: 2]
+* `tyler-placeholder.jpg`[cite: 2]
+* `archive-placeholder.jpg`[cite: 2]
+* `test.jpg`[cite: 2]
 
-.dark-theme{
-  --lavender:#17131e;
-  --lavender-light:#211a2b;
-  --panel:#292132;
-  --ink:#f4edf9;
-  --muted:#c9bcd4;
-  --purple:#c5a0ec;
-  --purple-dark:#d3b5f4;
-  --border:#655276;
-  --focus:#f5d742;
-  --bg-scrim:rgba(23,19,30,.82);
-  background-color:#17131e;
-}
-.dark-theme .site-header{background:rgba(33,26,43,.97)}
-.dark-theme .brand,.dark-theme .nav-list a{color:var(--ink)}
-.dark-theme .hero{background:linear-gradient(130deg,rgba(52,42,61,.95),rgba(41,33,50,.95))}
-.dark-theme .panel{background:rgba(41,33,50,.95)}
-.dark-theme .note{background:rgba(52,42,61,.85)}
-.dark-theme .gallery-status{background:rgba(41,33,50,.92)}
-.dark-theme tbody th,.dark-theme caption{background:#342a3d}
-.dark-theme table{background:rgba(41,33,50,.96)}
-.dark-theme .form-field input:not([type=checkbox]),.dark-theme .form-field select,.dark-theme .form-field textarea{background:#18131f;color:#fff;border-color:#9b80b8}
+If `test.jpg` works (or once you confirm it exists) while `gus-placeholder.jpg`, `tyler-placeholder.jpg`, or `archive-placeholder.jpg` show broken image icons, check that those exact filenames—matching lowercase letters and `.jpg` extensions—are uploaded at the root of your repository alongside `gallery.html`[cite: 2].
 
-@media(max-width:850px){
-  .site-header{flex-wrap:wrap}
-  .site-header nav{order:3;width:100%}
-  .nav-list{justify-content:center}
-  .two-column,.card-grid{grid-template-columns:1fr 1fr}
-  .gallery-track{--visible-cards:2}
-}
-@media(max-width:560px){
-  .site-header{position:static;justify-content:center;text-align:center}
-  .brand{width:100%}
-  .nav-list{gap:.7rem}
-  .theme-toggle{width:100%}
-  .two-column,.card-grid{grid-template-columns:1fr}
-  .gallery-track{--visible-cards:1}
-  .hero{padding:2rem 1rem}
-  .content-section{padding:2rem 0}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .gallery-track,.art-media img{transition:none}
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
+<FollowUp label="Want me to update your dark-theme CSS block or check another file?" query="Can you update the dark-theme CSS in style.css so the test.jpg background stays visible in dark mode too?"/>
