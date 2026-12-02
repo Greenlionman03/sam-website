@@ -133,51 +133,58 @@ main{max-width:1200px;margin:0 auto;padding:clamp(1rem,4vw,3rem)}
 .section-heading{margin-bottom:1.3rem}
 .section-heading h2,.page-intro h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;margin:.2rem 0}
 .section-heading p{color:var(--muted);max-width:800px}
-.two-column{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.two-column{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:stretch}
 
-/* Terminal card with yellow lettering & blinking cursor */
-.terminal{
+/* Secondary terminal windows (SAM_PROFILE.txt, ARCHIVE_NOTES.txt, Quick Access) */
+.panel.terminal,
+.dark-theme .panel.terminal{
   padding:0;
   overflow:hidden;
-  background:#1b1524;
+  background:#0b0c10;
   color:var(--yellow);
-  border:1px solid var(--purple);
+  border:1px solid #4a4554;
+  border-radius:.35rem;
   font-family:var(--terminal-font);
+  display:flex;
+  flex-direction:column;
 }
 .terminal-bar{
   display:flex;
   align-items:center;
-  gap:.55rem;
-  padding:.65rem 1rem;
-  background:#2a2234;
-  border-bottom:1px solid var(--purple);
+  gap:.6rem;
+  padding:.55rem .95rem;
+  background:#121318;
+  border-bottom:1px solid #4a4554;
 }
 .terminal-dot{
-  width:.65rem;
-  height:.65rem;
-  border-radius:50%;
-  background:var(--yellow);
-  flex-shrink:0;
+  color:#6c6677;
+  font-size:.8rem;
+  line-height:1;
 }
 .terminal-title{
-  color:var(--yellow);
-  font-weight:800;
-  letter-spacing:.14em;
+  color:#9b94a6;
+  font-weight:600;
+  letter-spacing:.06em;
   font-size:.85rem;
 }
 .terminal-screen{
-  padding:1.25rem 1.4rem;
+  padding:1.15rem 1.35rem 1.35rem;
   font-family:var(--terminal-font);
   color:var(--yellow);
+  display:flex;
+  flex-direction:column;
+  flex:1;
 }
 .terminal-heading{
-  margin:0 0 .75rem;
+  margin:0 0 .85rem;
   color:var(--yellow);
-  font-size:1.2rem;
+  font-size:1.1rem;
+  font-weight:700;
 }
 .terminal-line{
-  margin:0 0 .7rem;
+  margin:0 0 .85rem;
   color:var(--yellow);
+  line-height:1.6;
 }
 .terminal-line:last-child{
   margin-bottom:0;
@@ -186,6 +193,18 @@ main{max-width:1200px;margin:0 auto;padding:clamp(1rem,4vw,3rem)}
   color:var(--yellow);
   font-weight:800;
   margin-right:.45rem;
+}
+.terminal-link{
+  display:inline-block;
+  margin-top:auto;
+  padding-top:.4rem;
+  color:var(--yellow);
+  font-weight:800;
+  text-decoration:underline;
+  text-underline-offset:.25em;
+}
+.terminal-link:hover{
+  color:#fff;
 }
 .terminal-cursor{
   display:inline-block;
@@ -359,7 +378,7 @@ tbody th{background:#eee5f7}
 .dark-theme .site-header{background:rgba(33,26,43,.97)}
 .dark-theme .brand,.dark-theme .nav-list a{color:var(--ink)}
 .dark-theme .hero{background:linear-gradient(130deg,rgba(52,42,61,.95),rgba(41,33,50,.95));color:var(--ink)}
-.dark-theme .panel{background:rgba(41,33,50,.95);color:var(--ink)}
+.dark-theme .panel:not(.terminal){background:rgba(41,33,50,.95);color:var(--ink)}
 .dark-theme .note{background:rgba(52,42,61,.85);color:var(--muted)}
 .dark-theme .gallery-status{background:rgba(41,33,50,.92);color:var(--purple-dark)}
 .dark-theme tbody th,.dark-theme caption{background:#342a3d;color:var(--ink)}
