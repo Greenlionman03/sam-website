@@ -3,60 +3,157 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A personal art, character, and commission website by Sam.">
+  <meta name="description" content="A personal art, character, lore, and commission website by Sam.">
   <title>Sam's Art Archive | Home</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Sam's Art Archive home"><span class="brand-mark" aria-hidden="true">⚠</span> SAM'S ART ARCHIVE</a>
+    <a class="brand" href="index.html" aria-label="Sam's Art Archive home">
+      <span class="brand-mark" aria-hidden="true">⚠</span> SAM'S ART ARCHIVE
+    </a>
     <nav aria-label="Main navigation">
       <ul class="nav-list">
-        <li><a aria-current="page" href="index.html">Home</a></li>
-        <li><a href="gallery.html">Art Gallery</a></li>
-        <li><a href="commissions.html">Commissions</a></li>
+        <li><a aria-current="page" href="index.html">HOME</a></li>
+        <li><a href="gallery.html">GALLERY</a></li>
+        <li><a href="gallery.html#characters">CHARACTERS</a></li>
+        <li><a href="#lore-archive">LORE</a></li>
+        <li><a href="commissions.html">COMMISSIONS</a></li>
       </ul>
     </nav>
-    <button class="theme-toggle" type="button" aria-pressed="false">Switch to dark theme</button>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false">Switch to light theme</button>
   </header>
 
+  <div class="warning-banner" role="note">
+    <span class="warning-symbol" aria-hidden="true">⚠</span>
+    <span><strong>ARCHIVE NOTICE:</strong> Character profiles, lore entries, and artwork files are actively being updated.</span>
+    <span class="warning-symbol" aria-hidden="true">⚠</span>
+  </div>
+
   <main id="main">
-    <section class="hero panel">
+    <section class="hero">
       <p class="eyebrow">// SYSTEM ONLINE //</p>
-      <h1>Welcome to my <span>art archive</span></h1>
-      <p class="lead">A personal space for my artwork, original characters, character lore, and commission information.</p>
-      <a class="button-link" href="gallery.html">Explore the gallery</a>
+      <h1>WELCOME TO <span>SAM'S ART ARCHIVE</span></h1>
+      <p class="lead">
+        A personal space for my artwork, original characters, lore entries, and commission information.
+      </p>
+      <div class="status-box">
+        <span class="status-light" aria-hidden="true"></span>
+        <span>ARCHIVE STATUS: OPERATIONAL</span>
+      </div>
+      <div>
+        <a class="button-link" href="gallery.html">ACCESS GALLERY</a>
+      </div>
     </section>
 
     <section class="content-section" aria-labelledby="about-heading">
-      <div class="section-heading"><p class="eyebrow">// FILE 001 //</p><h2 id="about-heading">About this site</h2></div>
+      <div class="section-heading">
+        <p class="eyebrow">// FILE 001 //</p>
+        <h2 id="about-heading">ARCHIVE OVERVIEW</h2>
+      </div>
       <div class="two-column">
         <article class="panel terminal">
-          <h3>ARCHIVE STATUS</h3>
-          <p><span class="terminal-prompt" aria-hidden="true">&gt;</span> Loading creative archive…</p>
-          <p><span class="terminal-prompt" aria-hidden="true">&gt;</span> Artwork and character files available.</p>
-          <p><span class="terminal-prompt" aria-hidden="true">&gt;</span> Welcome, visitor.</p>
+          <div class="terminal-header">
+            <span class="terminal-dot" aria-hidden="true">●</span>
+            <span>SAM_ARCHIVE.exe</span>
+          </div>
+          <div class="terminal-body">
+            <p>&gt; Loading creative archive...</p>
+            <p>&gt; Mounting character &amp; artwork directories...</p>
+            <p>&gt; Connection established.</p>
+            <p>&gt; Welcome, visitor.</p>
+            <p class="terminal-highlight">
+              Personal archive for Sam's illustrations, original characters, world lore, and commission inquiries.
+            </p>
+          </div>
         </article>
-        <div>
-          <h3>Hi, I'm Sam!</h3>
-          <p>This website is my personal art and character archive. It brings together my artwork, original characters, stories, and commission information in one place.</p>
-          <p>Visitors can browse the gallery, learn about my characters and their lore, and use the commission page to send an inquiry.</p>
-          <p class="note">Character details, artwork, commission availability, and social links can be updated as the site grows.</p>
+
+        <div class="about-copy">
+          <h3>HI, I'M SAM!</h3>
+          <p>
+            This website is my personal art and character archive. It brings together my artwork, original characters,
+            lore, and commission information in one place.
+          </p>
+          <p>
+            Browse the gallery, view character profiles, read lore notes, or head to the commissions page to send an inquiry.
+          </p>
+          <div class="data-list">
+            <div><span>ARCHIVE:</span><strong>ONLINE</strong></div>
+            <div><span>MODE:</span><strong>PERSONAL ART &amp; LORE</strong></div>
+            <div><span>COMMISSIONS:</span><strong>INQUIRY FORM READY</strong></div>
+          </div>
+          <p class="note">
+            Swap in final artwork and character details in <code>images/</code> and your HTML files as your archive grows.
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="content-section" aria-labelledby="pages-heading">
-      <div class="section-heading"><p class="eyebrow">// QUICK ACCESS //</p><h2 id="pages-heading">Explore the archive</h2></div>
+    <section class="content-section" id="lore-archive" aria-labelledby="lore-heading">
+      <div class="section-heading">
+        <p class="eyebrow">// FILE 002 //</p>
+        <h2 id="lore-heading">LORE ARCHIVE</h2>
+        <p>Story notes, world building, and archive chapters.</p>
+      </div>
       <div class="card-grid">
-        <article class="panel feature-card"><p class="file-label">FILE 002</p><h3>Art Gallery</h3><p>Browse artwork and character illustrations.</p><a href="gallery.html">Open gallery</a></article>
-        <article class="panel feature-card"><p class="file-label">FILE 003</p><h3>Art Commissions</h3><p>Review commission information and send an inquiry.</p><a href="commissions.html">Commission information</a></article>
-        <article class="panel feature-card"><p class="file-label">FILE 004</p><h3>Characters & Lore</h3><p>Discover original characters and story notes.</p><a href="gallery.html#characters">View character entries</a></article>
+        <article class="panel feature-card lore-card">
+          <span class="lore-number">01</span>
+          <h3>THE BEGINNING</h3>
+          <p>Write the starting point of your characters, setting, or creative universe here.</p>
+          <a href="gallery.html#characters">VIEW CHARACTERS →</a>
+        </article>
+        <article class="panel feature-card lore-card">
+          <span class="lore-number">02</span>
+          <h3>KEY EVENTS</h3>
+          <p>Add major plot points, backstories, or world details for your archive.</p>
+          <a href="gallery.html">OPEN GALLERY →</a>
+        </article>
+        <article class="panel feature-card lore-card">
+          <span class="lore-number">03</span>
+          <h3>WHAT'S NEXT</h3>
+          <p>Track upcoming art series, character sheets, and story updates.</p>
+          <a href="commissions.html">COMMISSION INFO →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="pages-heading">
+      <div class="section-heading">
+        <p class="eyebrow">// FILE 003 //</p>
+        <h2 id="pages-heading">QUICK ACCESS</h2>
+      </div>
+      <div class="links-container">
+        <a class="panel link-card" href="gallery.html">
+          <span>01</span>
+          <strong>ART GALLERY</strong>
+          <small>SLIDER &amp; PREVIEW →</small>
+        </a>
+        <a class="panel link-card" href="gallery.html#characters">
+          <span>02</span>
+          <strong>CHARACTER ENTRIES</strong>
+          <small>VIEW PROFILES →</small>
+        </a>
+        <a class="panel link-card" href="commissions.html">
+          <span>03</span>
+          <strong>ART COMMISSIONS</strong>
+          <small>INQUIRY FORM →</small>
+        </a>
+        <a class="panel link-card" href="#lore-archive">
+          <span>04</span>
+          <strong>LORE ARCHIVE</strong>
+          <small>READ NOTES →</small>
+        </a>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><p>Sam's Art Archive</p><p>Personal art and character website · Updated 2026</p></footer>
+
+  <footer class="site-footer">
+    <div class="footer-logo">⚠ SAM'S ART ARCHIVE</div>
+    <p>SYSTEM MESSAGE: ARCHIVE ONLINE.</p>
+    <p class="copyright">© 2026 SAM'S ART ARCHIVE // PERSONAL ART &amp; CHARACTER PROJECT</p>
+  </footer>
 </body>
 </html>
