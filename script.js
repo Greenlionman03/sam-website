@@ -1,4 +1,25 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Light / Dark theme toggle
+  const themeToggle = document.querySelector(".theme-toggle");
+  if (themeToggle) {
+    const savedDark = localStorage.getItem("samsArchiveDarkTheme") === "true";
+
+    function applyDarkTheme(isDark) {
+      document.body.classList.toggle("dark-theme", isDark);
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.textContent = isDark ? "Switch to light theme" : "Switch to dark theme";
+    }
+
+    applyDarkTheme(savedDark);
+
+    themeToggle.addEventListener("click", () => {
+      const nextDark = !document.body.classList.contains("dark-theme");
+      localStorage.setItem("samsArchiveDarkTheme", String(nextDark));
+      applyDarkTheme(nextDark);
+    });
+  }
+
+  // Boot / Loading screen overlay
   const loader = document.getElementById("boot-loader");
   const linesContainer = document.getElementById("boot-terminal-lines");
 
