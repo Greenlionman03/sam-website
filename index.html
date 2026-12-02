@@ -9,6 +9,17 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <!-- Boot / Loading Screen Overlay -->
+  <div class="boot-loader" id="boot-loader" aria-live="polite" aria-label="Loading website">
+    <div class="boot-terminal" role="region" aria-label="DRONE_SYSTEM.exe loading terminal">
+      <div class="boot-terminal-header">
+        <span class="boot-dot" aria-hidden="true">●</span>
+        <span>DRONE_SYSTEM.exe</span>
+      </div>
+      <div class="boot-terminal-body" id="boot-terminal-lines"></div>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Sam's Art Archive home"><span class="brand-mark" aria-hidden="true">⚠</span> SAM'S ART ARCHIVE</a>
@@ -33,16 +44,18 @@
     <section class="content-section" aria-labelledby="about-heading">
       <div class="section-heading"><p class="eyebrow">// FILE 001 //</p><h2 id="about-heading">About this site</h2></div>
       <div class="two-column">
-        <article class="panel terminal">
-          <h3>ARCHIVE STATUS</h3>
-          <p><span class="terminal-prompt" aria-hidden="true">&gt;</span> Loading creative archive…</p>
-          <p><span class="terminal-prompt" aria-hidden="true">&gt;</span> Artwork and character files available.</p>
-          <p><span class="terminal-prompt" aria-hidden="true">&gt;</span> Welcome, visitor.</p>
+        <article class="panel terminal intro-terminal" aria-label="Hi, I'm Sam terminal card">
+          <div class="terminal-bar">
+            <span class="terminal-dot" aria-hidden="true"></span>
+            <span class="terminal-title">SAM_PROFILE.txt</span>
+          </div>
+          <div class="terminal-screen">
+            <h3 class="terminal-heading">Hi, I'm Sam!</h3>
+            <p class="terminal-line">This website is my personal art and character archive. It brings together my artwork, original characters, stories, and commission information in one place.</p>
+            <p class="terminal-line">Visitors can browse the gallery, learn about my characters and their lore, and use the commission page to send an inquiry.<span class="terminal-cursor" aria-hidden="true">_</span></p>
+          </div>
         </article>
         <div>
-          <h3>Hi, I'm Sam!</h3>
-          <p>This website is my personal art and character archive. It brings together my artwork, original characters, stories, and commission information in one place.</p>
-          <p>Visitors can browse the gallery, learn about my characters and their lore, and use the commission page to send an inquiry.</p>
           <p class="note">Character details, artwork, commission availability, and social links can be updated as the site grows.</p>
         </div>
       </div>
