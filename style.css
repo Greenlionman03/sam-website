@@ -358,12 +358,12 @@ tbody th{background:#eee5f7}
 }
 .dark-theme .site-header{background:rgba(33,26,43,.97)}
 .dark-theme .brand,.dark-theme .nav-list a{color:var(--ink)}
-.dark-theme .hero{background:linear-gradient(130deg,rgba(52,42,61,.95),rgba(41,33,50,.95))}
-.dark-theme .panel{background:rgba(41,33,50,.95)}
-.dark-theme .note{background:rgba(52,42,61,.85)}
-.dark-theme .gallery-status{background:rgba(41,33,50,.92)}
-.dark-theme tbody th,.dark-theme caption{background:#342a3d}
-.dark-theme table{background:rgba(41,33,50,.96)}
+.dark-theme .hero{background:linear-gradient(130deg,rgba(52,42,61,.95),rgba(41,33,50,.95));color:var(--ink)}
+.dark-theme .panel{background:rgba(41,33,50,.95);color:var(--ink)}
+.dark-theme .note{background:rgba(52,42,61,.85);color:var(--muted)}
+.dark-theme .gallery-status{background:rgba(41,33,50,.92);color:var(--purple-dark)}
+.dark-theme tbody th,.dark-theme caption{background:#342a3d;color:var(--ink)}
+.dark-theme table{background:rgba(41,33,50,.96);color:var(--ink)}
 .dark-theme .form-field input:not([type=checkbox]),.dark-theme .form-field select,.dark-theme .form-field textarea{background:#18131f;color:#fff;border-color:#9b80b8}
 
 @media(max-width:850px){
