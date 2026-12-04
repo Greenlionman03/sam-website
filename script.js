@@ -269,7 +269,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateSlider();
   }
 
-  // 5. Artwork preview modal
+  // 5. Artwork preview modal (terminal pop-up)
   const modal = document.querySelector("[data-art-modal]");
   if (modal) {
     const modalImg = modal.querySelector("[data-art-modal-img]");
@@ -306,38 +306,45 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 6. Character filing cabinet & mini-galleries (characters.html)
+  // 6. Character filing cabinet & mini-galleries (24 slots)
   const charViewer = document.querySelector("[data-char-viewer]");
   if (charViewer) {
     const characterData = {
       gus: {
-        path: "GUS.dir/gallery/",
+        path: "CHAR_001 // GUS.dir",
         name: "Gus",
         lore: "A Jolteon character. Add Gus's personality, backstory, relationships, and lore notes here.",
         images: [
           { src: "images/gus-placeholder.jpg", alt: "Gus main file image", caption: "GUS_01.jpg — Primary character file" },
-          { src: "images/test.jpg", alt: "Gus extra gallery image", caption: "GUS_02.jpg — Additional folder entry (swap with Gus art)" }
+          { src: "images/to-be-added.jpg", alt: "Gus extra gallery slot", caption: "GUS_02.jpg — TO BE ADDED (swap with extra Gus art)" }
         ]
       },
       tyler: {
-        path: "TYLER.dir/gallery/",
+        path: "CHAR_002 // TYLER.dir",
         name: "Tyler",
         lore: "A black Umbreon × Jolteon hybrid. Add Tyler's lore, personality, and character information here.",
         images: [
           { src: "images/tyler-placeholder.jpg", alt: "Tyler main file image", caption: "TYLER_01.jpg — Primary character file" },
-          { src: "images/archive-placeholder.jpg", alt: "Tyler extra gallery image", caption: "TYLER_02.jpg — Additional folder entry (swap with Tyler art)" }
-        ]
-      },
-      archive: {
-        path: "ARCHIVE.dir/gallery/",
-        name: "More Characters",
-        lore: "Add additional original characters, lore notes, and extra character folders here.",
-        images: [
-          { src: "images/archive-placeholder.jpg", alt: "Archive character image 1", caption: "ARCH_01.jpg — Additional character file" },
-          { src: "images/gus-placeholder.jpg", alt: "Archive character image 2", caption: "ARCH_02.jpg — Concept & story note entry" }
+          { src: "images/to-be-added.jpg", alt: "Tyler extra gallery slot", caption: "TYLER_02.jpg — TO BE ADDED (swap with extra Tyler art)" }
         ]
       }
     };
+
+    for (let i = 3; i <= 24; i += 1) {
+      const num = String(i).padStart(3, "0");
+      characterData[`char_${num}`] = {
+        path: `CHAR_${num} // TO_BE_ADDED.dir`,
+        name: "TO BE ADDED",
+        lore: `Character slot ${num} — add character name, lore, and images here.`,
+        images: [
+          {
+            src: "images/to-be-added.jpg",
+            alt: `TO BE ADDED character slot ${num}`,
+            caption: `CHAR_${num}_01.jpg — TO BE ADDED`
+          }
+        ]
+      };
+    }
 
     const folderCards = Array.from(document.querySelectorAll(".character-folder-card"));
     const selectBtns = Array.from(document.querySelectorAll("[data-select-char]"));
@@ -399,14 +406,26 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    folderCards.forEach((card) => {
+      card.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
+        const id = card.dataset.charId;
+        if (characterData[id]) {
+          activeCharId = id;
+          activeImgIdx = 0;
+          renderMiniGallery();
+        }
+      });
+    });
+
     selectBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (event) => {
+        event.stopPropagation();
         const id = btn.dataset.selectChar;
         if (characterData[id]) {
           activeCharId = id;
           activeImgIdx = 0;
           renderMiniGallery();
-          charViewer.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "nearest" });
         }
       });
     });
