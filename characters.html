@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Original characters and lore archive for Sam's Art Archive.">
+  <title>Characters &amp; Lore | Sam's Art Archive</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⚠</span> SAM'S ART ARCHIVE</a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="gallery.html">Art Gallery</a></li>
+        <li><a aria-current="page" href="characters.html">Characters</a></li>
+        <li><a href="commissions.html">Commissions</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" type="button" aria-pressed="false">Switch to dark theme</button>
+  </header>
+
+  <main id="main">
+    <div class="master-terminal panel" role="region" aria-label="Character filing system terminal">
+      <div class="master-terminal-bar">
+        <span class="master-terminal-dot" aria-hidden="true">●</span>
+        <span class="master-terminal-title">CHARACTER_REGISTRY.sh</span>
+        <span class="master-terminal-meta">FOLDER // CHAR_FILES</span>
+      </div>
+
+      <div class="master-terminal-body">
+        <section class="page-intro">
+          <p class="eyebrow">// FILE 004 //</p>
+          <h1>Characters &amp; Lore</h1>
+          <p>Select a character folder below to open its dedicated mini gallery and character notes right underneath.</p>
+        </section>
+
+        <section class="content-section" id="characters" aria-labelledby="character-folders-heading">
+          <div class="section-heading">
+            <h2 id="character-folders-heading">Character files</h2>
+          </div>
+
+          <div class="card-grid" data-character-folders>
+            <article class="panel terminal character-folder-card is-selected" data-char-id="gus">
+              <div class="terminal-bar">
+                <span class="terminal-dot" aria-hidden="true">●</span>
+                <span class="terminal-title">CHAR_001 // GUS.dir</span>
+              </div>
+              <div class="terminal-screen">
+                <img class="character-thumb" src="images/gus-placeholder.jpg" alt="Gus character portrait placeholder">
+                <h3 class="terminal-heading">Gus</h3>
+                <p class="terminal-line">Jolteon character · Click folder to load mini gallery.</p>
+                <button class="button-link char-open-btn" type="button" data-select-char="gus" aria-pressed="true">&gt; Open Gus folder</button>
+              </div>
+            </article>
+
+            <article class="panel terminal character-folder-card" data-char-id="tyler">
+              <div class="terminal-bar">
+                <span class="terminal-dot" aria-hidden="true">●</span>
+                <span class="terminal-title">CHAR_002 // TYLER.dir</span>
+              </div>
+              <div class="terminal-screen">
+                <img class="character-thumb" src="images/tyler-placeholder.jpg" alt="Tyler character portrait placeholder">
+                <h3 class="terminal-heading">Tyler</h3>
+                <p class="terminal-line">Black Umbreon × Jolteon hybrid · Click folder to load mini gallery.</p>
+                <button class="button-link char-open-btn" type="button" data-select-char="tyler" aria-pressed="false">&gt; Open Tyler folder</button>
+              </div>
+            </article>
+
+            <article class="panel terminal character-folder-card" data-char-id="archive">
+              <div class="terminal-bar">
+                <span class="terminal-dot" aria-hidden="true">●</span>
+                <span class="terminal-title">CHAR_003 // ARCHIVE.dir</span>
+              </div>
+              <div class="terminal-screen">
+                <img class="character-thumb" src="images/archive-placeholder.jpg" alt="Additional characters archive placeholder">
+                <h3 class="terminal-heading">More Characters</h3>
+                <p class="terminal-line">Additional original characters and story notes.</p>
+                <button class="button-link char-open-btn" type="button" data-select-char="archive" aria-pressed="false">&gt; Open Archive folder</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Dedicated Mini Gallery for the selected character -->
+        <section class="content-section" id="character-mini-gallery" aria-labelledby="mini-gallery-heading">
+          <div class="section-heading">
+            <p class="eyebrow">// ACTIVE FOLDER VIEWER //</p>
+            <h2 id="mini-gallery-heading">Character mini gallery</h2>
+          </div>
+
+          <article class="panel terminal char-viewer" data-char-viewer>
+            <div class="terminal-bar">
+              <span class="terminal-dot" aria-hidden="true">●</span>
+              <span class="terminal-title" data-char-viewer-path>GUS.dir/gallery/</span>
+            </div>
+            <div class="terminal-screen char-viewer-body">
+              <div class="char-viewer-top">
+                <div class="char-stage">
+                  <img src="images/gus-placeholder.jpg" alt="Gus gallery image 1" data-char-stage-img>
+                  <div class="char-stage-nav">
+                    <button class="button-link gallery-btn" type="button" data-char-prev aria-label="Previous image in character folder">← Prev</button>
+                    <span class="gallery-status" data-char-counter>1 / 2</span>
+                    <button class="button-link gallery-btn" type="button" data-char-next aria-label="Next image in character folder">Next →</button>
+                  </div>
+                </div>
+                <div class="char-lore-box">
+                  <h3 class="terminal-heading" data-char-viewer-name>Gus</h3>
+                  <p class="terminal-line" data-char-viewer-caption>Ref sheet &amp; portrait #1 — Replace with Gus's gallery caption.</p>
+                  <p class="terminal-line" data-char-viewer-lore>A Jolteon character. Add Gus's personality, backstory, relationships, and lore notes here.</p>
+                  <span class="terminal-cursor" aria-hidden="true">_</span>
+                </div>
+              </div>
+              <div class="char-thumbs" data-char-thumbs role="group" aria-label="Character gallery thumbnails"></div>
+            </div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Sam's Art Archive</p>
+    <p><a href="index.html">Home</a> · <a href="gallery.html">Art Gallery</a> · <a href="characters.html">Characters</a> · <a href="commissions.html">Commissions</a></p>
+    <p>Personal art and character website · Updated 2026</p>
+  </footer>
+</body>
+</html>
