@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Artwork and character archive.">
+  <meta name="description" content="Artwork archive for Sam's Art Archive.">
   <title>Art Gallery | Sam's Art Archive</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -16,6 +16,7 @@
       <ul class="nav-list">
         <li><a href="index.html">Home</a></li>
         <li><a aria-current="page" href="gallery.html">Art Gallery</a></li>
+        <li><a href="characters.html">Characters</a></li>
         <li><a href="commissions.html">Commissions</a></li>
       </ul>
     </nav>
@@ -23,151 +24,136 @@
   </header>
 
   <main id="main">
-    <section class="page-intro">
-      <p class="eyebrow">// FILE 002 //</p>
-      <h1>Art Gallery</h1>
-      <p>Artwork, character designs, and creative projects.</p>
-    </section>
-
-    <section class="content-section" aria-labelledby="gallery-heading">
-      <div class="section-heading">
-        <h2 id="gallery-heading">Artwork archive</h2>
-        <p>Click any artwork card to preview it larger in place. Use Previous or Next to slide through the archive.</p>
+    <div class="master-terminal panel" role="region" aria-label="Art gallery terminal">
+      <div class="master-terminal-bar">
+        <span class="master-terminal-dot" aria-hidden="true">●</span>
+        <span class="master-terminal-title">ART_GALLERY.sh</span>
+        <span class="master-terminal-meta">ARCHIVE // 002</span>
       </div>
 
-      <div class="gallery-carousel" data-gallery-carousel>
-        <div class="gallery-controls">
-          <button class="button-link gallery-btn" type="button" data-gallery-prev aria-label="Previous artwork">← Previous</button>
-          <span class="gallery-status" data-gallery-status aria-live="polite">Slide 1</span>
-          <button class="button-link gallery-btn" type="button" data-gallery-next aria-label="Next artwork">Next →</button>
-        </div>
+      <div class="master-terminal-body">
+        <section class="page-intro">
+          <p class="eyebrow">// FILE 002 //</p>
+          <h1>Art Gallery</h1>
+          <p>Artwork, illustrations, and creative archive entries. Looking for character files? Open <a href="characters.html">Characters</a>.</p>
+        </section>
 
-        <div class="gallery-viewport" data-gallery-viewport>
-          <div class="gallery-track" data-gallery-track>
-            <figure class="panel art-card">
-              <button class="art-card-trigger" type="button" data-preview-src="images/gus-placeholder.jpg" data-preview-title="Artwork title 01 (ART FILE 001)" data-preview-caption="Character illustration · Click to enlarge">
-                <span class="art-media">
-                  <img src="images/gus-placeholder.jpg" alt="Placeholder artwork for ART FILE 001">
-                  <span class="art-badge">ART FILE 001</span>
-                </span>
-                <figcaption>
-                  <strong>Artwork title 01</strong>
-                  <span>Character illustration · Replace with your own caption</span>
-                </figcaption>
-              </button>
-            </figure>
-
-            <figure class="panel art-card">
-              <button class="art-card-trigger" type="button" data-preview-src="images/tyler-placeholder.jpg" data-preview-title="Artwork title 02 (ART FILE 002)" data-preview-caption="Original character · Click to enlarge">
-                <span class="art-media">
-                  <img src="images/tyler-placeholder.jpg" alt="Placeholder artwork for ART FILE 002">
-                  <span class="art-badge">ART FILE 002</span>
-                </span>
-                <figcaption>
-                  <strong>Artwork title 02</strong>
-                  <span>Original character · Replace with your own caption</span>
-                </figcaption>
-              </button>
-            </figure>
-
-            <figure class="panel art-card">
-              <button class="art-card-trigger" type="button" data-preview-src="images/archive-placeholder.jpg" data-preview-title="Artwork title 03 (ART FILE 003)" data-preview-caption="Creative project · Click to enlarge">
-                <span class="art-media">
-                  <img src="images/archive-placeholder.jpg" alt="Placeholder artwork for ART FILE 003">
-                  <span class="art-badge">ART FILE 003</span>
-                </span>
-                <figcaption>
-                  <strong>Artwork title 03</strong>
-                  <span>Creative project · Replace with your own caption</span>
-                </figcaption>
-              </button>
-            </figure>
-
-            <figure class="panel art-card">
-              <button class="art-card-trigger" type="button" data-preview-src="images/test.jpg" data-preview-title="Artwork title 04 (ART FILE 004)" data-preview-caption="Character piece · Click to enlarge">
-                <span class="art-media">
-                  <img src="images/test.jpg" alt="Placeholder artwork for ART FILE 004">
-                  <span class="art-badge">ART FILE 004</span>
-                </span>
-                <figcaption>
-                  <strong>Artwork title 04</strong>
-                  <span>Character piece · Replace with your own caption</span>
-                </figcaption>
-              </button>
-            </figure>
-
-            <figure class="panel art-card">
-              <button class="art-card-trigger" type="button" data-preview-src="images/gus-placeholder.jpg" data-preview-title="Artwork title 05 (ART FILE 005)" data-preview-caption="Concept study · Click to enlarge">
-                <span class="art-media">
-                  <img src="images/gus-placeholder.jpg" alt="Placeholder artwork for ART FILE 005">
-                  <span class="art-badge">ART FILE 005</span>
-                </span>
-                <figcaption>
-                  <strong>Artwork title 05</strong>
-                  <span>Concept study · Replace with your own caption</span>
-                </figcaption>
-              </button>
-            </figure>
-
-            <figure class="panel art-card">
-              <button class="art-card-trigger" type="button" data-preview-src="images/archive-placeholder.jpg" data-preview-title="Artwork title 06 (ART FILE 006)" data-preview-caption="Archive entry · Click to enlarge">
-                <span class="art-media">
-                  <img src="images/archive-placeholder.jpg" alt="Placeholder artwork for ART FILE 006">
-                  <span class="art-badge">ART FILE 006</span>
-                </span>
-                <figcaption>
-                  <strong>Artwork title 06</strong>
-                  <span>Archive entry · Replace with your own caption</span>
-                </figcaption>
-              </button>
-            </figure>
+        <section class="content-section" aria-labelledby="gallery-heading">
+          <div class="section-heading">
+            <h2 id="gallery-heading">Artwork archive</h2>
+            <p>Use Previous or Next to slide through the archive, or click any artwork card to preview it larger.</p>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="content-section" id="characters" aria-labelledby="characters-heading">
-      <div class="section-heading">
-        <p class="eyebrow">// CHARACTER DATABASE //</p>
-        <h2 id="characters-heading">Character entries</h2>
+          <div class="gallery-carousel" data-gallery-carousel>
+            <div class="gallery-controls">
+              <button class="button-link gallery-btn" type="button" data-gallery-prev aria-label="Previous artwork">← Previous</button>
+              <span class="gallery-status" data-gallery-status aria-live="polite">Slide 1</span>
+              <button class="button-link gallery-btn" type="button" data-gallery-next aria-label="Next artwork">Next →</button>
+            </div>
+
+            <div class="gallery-viewport" data-gallery-viewport>
+              <div class="gallery-track" data-gallery-track>
+                <figure class="panel terminal art-card">
+                  <button class="art-card-trigger" type="button" data-preview-src="images/gus-placeholder.jpg" data-preview-title="ART_FILE_001.png" data-preview-caption="Character illustration · Replace with your own caption">
+                    <span class="art-media">
+                      <img src="images/gus-placeholder.jpg" alt="Placeholder artwork for ART FILE 001">
+                      <span class="art-badge">ART FILE 001</span>
+                    </span>
+                    <figcaption>
+                      <strong>Artwork title 01</strong>
+                      <span>Character illustration · Replace with your own caption</span>
+                    </figcaption>
+                  </button>
+                </figure>
+
+                <figure class="panel terminal art-card">
+                  <button class="art-card-trigger" type="button" data-preview-src="images/tyler-placeholder.jpg" data-preview-title="ART_FILE_002.png" data-preview-caption="Original character · Replace with your own caption">
+                    <span class="art-media">
+                      <img src="images/tyler-placeholder.jpg" alt="Placeholder artwork for ART FILE 002">
+                      <span class="art-badge">ART FILE 002</span>
+                    </span>
+                    <figcaption>
+                      <strong>Artwork title 02</strong>
+                      <span>Original character · Replace with your own caption</span>
+                    </figcaption>
+                  </button>
+                </figure>
+
+                <figure class="panel terminal art-card">
+                  <button class="art-card-trigger" type="button" data-preview-src="images/archive-placeholder.jpg" data-preview-title="ART_FILE_003.png" data-preview-caption="Creative project · Replace with your own caption">
+                    <span class="art-media">
+                      <img src="images/archive-placeholder.jpg" alt="Placeholder artwork for ART FILE 003">
+                      <span class="art-badge">ART FILE 003</span>
+                    </span>
+                    <figcaption>
+                      <strong>Artwork title 03</strong>
+                      <span>Creative project · Replace with your own caption</span>
+                    </figcaption>
+                  </button>
+                </figure>
+
+                <figure class="panel terminal art-card">
+                  <button class="art-card-trigger" type="button" data-preview-src="images/test.jpg" data-preview-title="ART_FILE_004.png" data-preview-caption="Character piece · Replace with your own caption">
+                    <span class="art-media">
+                      <img src="images/test.jpg" alt="Placeholder artwork for ART FILE 004">
+                      <span class="art-badge">ART FILE 004</span>
+                    </span>
+                    <figcaption>
+                      <strong>Artwork title 04</strong>
+                      <span>Character piece · Replace with your own caption</span>
+                    </figcaption>
+                  </button>
+                </figure>
+
+                <figure class="panel terminal art-card">
+                  <button class="art-card-trigger" type="button" data-preview-src="images/gus-placeholder.jpg" data-preview-title="ART_FILE_005.png" data-preview-caption="Concept study · Replace with your own caption">
+                    <span class="art-media">
+                      <img src="images/gus-placeholder.jpg" alt="Placeholder artwork for ART FILE 005">
+                      <span class="art-badge">ART FILE 005</span>
+                    </span>
+                    <figcaption>
+                      <strong>Artwork title 05</strong>
+                      <span>Concept study · Replace with your own caption</span>
+                    </figcaption>
+                  </button>
+                </figure>
+
+                <figure class="panel terminal art-card">
+                  <button class="art-card-trigger" type="button" data-preview-src="images/archive-placeholder.jpg" data-preview-title="ART_FILE_006.png" data-preview-caption="Archive entry · Replace with your own caption">
+                    <span class="art-media">
+                      <img src="images/archive-placeholder.jpg" alt="Placeholder artwork for ART FILE 006">
+                      <span class="art-badge">ART FILE 006</span>
+                    </span>
+                    <figcaption>
+                      <strong>Artwork title 06</strong>
+                      <span>Archive entry · Replace with your own caption</span>
+                    </figcaption>
+                  </button>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
-      <div class="card-grid">
-        <article class="panel feature-card character-card">
-          <img class="character-thumb" src="images/gus-placeholder.jpg" alt="Gus character portrait placeholder">
-          <p class="file-label">CHARACTER FILE</p>
-          <h3>Gus</h3>
-          <p>A Jolteon character. Add Gus's personality, backstory, relationships, and additional character details here.</p>
-        </article>
-        <article class="panel feature-card character-card">
-          <img class="character-thumb" src="images/tyler-placeholder.jpg" alt="Tyler character portrait placeholder">
-          <p class="file-label">CHARACTER FILE</p>
-          <h3>Tyler</h3>
-          <p>A black Umbreon × Jolteon hybrid. Add Tyler's lore, personality, and character information here.</p>
-        </article>
-        <article class="panel feature-card character-card">
-          <img class="character-thumb" src="images/archive-placeholder.jpg" alt="Additional characters archive placeholder">
-          <p class="file-label">CHARACTER FILE</p>
-          <h3>More characters</h3>
-          <p>Add additional original characters and story information as needed.</p>
-        </article>
-      </div>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
     <p>Sam's Art Archive</p>
-    <p><a href="index.html">Home</a> · <a href="commissions.html">Commissions</a></p>
+    <p><a href="index.html">Home</a> · <a href="gallery.html">Art Gallery</a> · <a href="characters.html">Characters</a> · <a href="commissions.html">Commissions</a></p>
+    <p>Personal art and character website · Updated 2026</p>
   </footer>
 
-  <!-- In-page preview modal (never opens a new tab/window) -->
+  <!-- In-page preview modal -->
   <div class="art-modal" data-art-modal role="dialog" aria-modal="true" aria-labelledby="art-modal-title" hidden>
     <div class="art-modal-backdrop" data-art-modal-close></div>
-    <div class="art-modal-dialog panel">
-      <div class="art-modal-header">
+    <div class="art-modal-dialog panel terminal">
+      <div class="terminal-bar art-modal-header">
+        <span class="terminal-dot" aria-hidden="true">●</span>
         <h2 id="art-modal-title" data-art-modal-title>Artwork Preview</h2>
         <button class="art-modal-close" type="button" data-art-modal-close aria-label="Close preview">✕ Close</button>
       </div>
-      <div class="art-modal-body">
+      <div class="terminal-screen art-modal-body">
         <img src="" alt="" data-art-modal-img>
         <p data-art-modal-caption></p>
       </div>

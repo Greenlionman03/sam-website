@@ -176,27 +176,30 @@ main{max-width:1240px;margin:0 auto;padding:clamp(1rem,4vw,3rem)}
 .section-heading h2,.page-intro h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;margin:.2rem 0}
 .section-heading p{color:var(--muted);max-width:800px}
 
-/* Floating & overlapping About terminals */
+/* Floating & overlapping About terminals with full text clearance */
 .about-overlap-stage{
   position:relative;
   display:grid;
   grid-template-columns:repeat(12,minmax(0,1fr));
   align-items:start;
-  padding-bottom:2.2rem;
+  padding-bottom:1.5rem;
 }
 .about-terminal-primary{
-  grid-column:1 / span 8;
+  grid-column:1 / span 7;
   grid-row:1;
   z-index:2;
-  transform:translateY(0);
   box-shadow:0 18px 38px rgba(0,0,0,.55);
 }
+.about-terminal-primary .terminal-screen{
+  padding-right:2.25rem;
+  padding-bottom:6.5rem;
+}
 .about-terminal-secondary{
-  grid-column:6 / span 7;
+  grid-column:7 / span 6;
   grid-row:1;
   z-index:3;
-  margin-top:6.5rem;
-  box-shadow:0 22px 46px rgba(0,0,0,.7);
+  margin-top:16.5rem;
+  box-shadow:0 22px 46px rgba(0,0,0,.72);
 }
 
 /* Inner terminal windows */
@@ -458,6 +461,10 @@ tbody th{background:#eee5f7}
     grid-column:auto;
     grid-row:auto;
     margin-top:0;
+  }
+  .about-terminal-primary .terminal-screen{
+    padding-right:1.35rem;
+    padding-bottom:1.35rem;
   }
 }
 @media(max-width:560px){
