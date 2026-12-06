@@ -1,399 +1,189 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Artwork archive for Sam's Art Archive.">
-  <title>Art Gallery | Sam's Art Archive</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAM_ARCHIVE // ART_GALLERY</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">⚠</span> SAM'S ART ARCHIVE</a>
-    <nav aria-label="Main navigation">
-      <ul class="nav-list">
-        <li><a href="index.html">Home</a></li>
-        <li><a aria-current="page" href="gallery.html">Art Gallery</a></li>
-        <li><a href="characters.html">Characters</a></li>
-        <li><a href="commissions.html">Commissions</a></li>
-      </ul>
+<body class="dark-mode">
+  <header class="top-bar">
+    <div class="brand">
+      <span class="status-dot"></span>
+      <span>USER: SAM // ART_GALLERY</span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">[01_CHARACTERS]</a>
+      <a href="gallery.html" class="active">[02_ART_GALLERY]</a>
+      <a href="index.html#commissions">[03_COMMISSIONS]</a>
+      <button id="theme-toggle" class="terminal-btn" type="button">MODE: DARK</button>
     </nav>
-    <button class="theme-toggle" type="button" aria-pressed="false">Switch to dark theme</button>
   </header>
 
-  <main id="main">
-    <div class="master-terminal panel" role="region" aria-label="Art gallery terminal">
-      <div class="master-terminal-bar">
-        <span class="master-terminal-dot" aria-hidden="true">●</span>
-        <span class="master-terminal-title">ART_GALLERY.sh</span>
-        <span class="master-terminal-meta">ARCHIVE // 24 SLOTS</span>
+  <main class="container">
+    <section class="terminal-window">
+      <div class="window-header">
+        <span class="window-title">ARCHIVE // ILLUSTRATION_LOG (17 FILES + PENDING SLOTS)</span>
+        <div class="window-controls">
+          <span>_</span><span>□</span><span>×</span>
+        </div>
       </div>
+      <div class="window-body">
+        <p class="section-hint">&gt; CLICK ANY IMAGE TO VIEW FULL RESOLUTION:<span class="cursor">_</span></p>
 
-      <div class="master-terminal-body">
-        <section class="page-intro">
-          <p class="eyebrow">// FILE 002 //</p>
-          <h1>Art Gallery</h1>
-          <p>Artwork, illustrations, and 24 archive slots ready for your pieces. Click any card to inspect it in a terminal pop-up.</p>
-        </section>
-
-        <section class="content-section" aria-labelledby="gallery-heading">
-          <div class="section-heading">
-            <h2 id="gallery-heading">Artwork archive</h2>
-            <p>Use Previous or Next to slide through the archive, or click any artwork card to enlarge it.</p>
+        <div class="gallery-grid">
+          <!-- Uploaded Gallery Batch 1 (01 - 10) -->
+          <div class="gallery-item" data-caption="Munchy, Munchy! — Sketch">
+            <img src="images/gallery-01.jpg" alt="Munchy, Munchy! Sketch" />
+            <span>IMG_01 // MUNCHY_SKETCH</span>
           </div>
 
-          <div class="gallery-carousel" data-gallery-carousel>
-            <div class="gallery-controls">
-              <button class="button-link gallery-btn" type="button" data-gallery-prev aria-label="Previous artwork">← Previous</button>
-              <span class="gallery-status" data-gallery-status aria-live="polite">Showing 1–3 of 24</span>
-              <button class="button-link gallery-btn" type="button" data-gallery-next aria-label="Next artwork">Next →</button>
-            </div>
-
-            <div class="gallery-viewport" data-gallery-viewport>
-              <div class="gallery-track" data-gallery-track>
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/gus-placeholder.jpg" data-preview-title="ART_FILE_001.jpg" data-preview-caption="Character illustration · Entry 01">
-                    <span class="art-media">
-                      <img src="images/gus-placeholder.jpg" alt="Artwork slot 001">
-                      <span class="art-badge">ART FILE 001</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork title 01</strong>
-                      <span>Character illustration · Entry 01</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/tyler-placeholder.jpg" data-preview-title="ART_FILE_002.jpg" data-preview-caption="Original character · Entry 02">
-                    <span class="art-media">
-                      <img src="images/tyler-placeholder.jpg" alt="Artwork slot 002">
-                      <span class="art-badge">ART FILE 002</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork title 02</strong>
-                      <span>Original character · Entry 02</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/archive-placeholder.jpg" data-preview-title="ART_FILE_003.jpg" data-preview-caption="Creative project · Entry 03">
-                    <span class="art-media">
-                      <img src="images/archive-placeholder.jpg" alt="Artwork slot 003">
-                      <span class="art-badge">ART FILE 003</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork title 03</strong>
-                      <span>Creative project · Entry 03</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_004.jpg" data-preview-caption="TO BE ADDED · Slot 004">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 004">
-                      <span class="art-badge">ART FILE 004</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 04</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_005.jpg" data-preview-caption="TO BE ADDED · Slot 005">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 005">
-                      <span class="art-badge">ART FILE 005</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 05</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_006.jpg" data-preview-caption="TO BE ADDED · Slot 006">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 006">
-                      <span class="art-badge">ART FILE 006</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 06</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_007.jpg" data-preview-caption="TO BE ADDED · Slot 007">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 007">
-                      <span class="art-badge">ART FILE 007</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 07</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_008.jpg" data-preview-caption="TO BE ADDED · Slot 008">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 008">
-                      <span class="art-badge">ART FILE 008</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 08</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_009.jpg" data-preview-caption="TO BE ADDED · Slot 009">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 009">
-                      <span class="art-badge">ART FILE 009</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 09</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_010.jpg" data-preview-caption="TO BE ADDED · Slot 010">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 010">
-                      <span class="art-badge">ART FILE 010</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 10</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_011.jpg" data-preview-caption="TO BE ADDED · Slot 011">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 011">
-                      <span class="art-badge">ART FILE 011</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 11</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_012.jpg" data-preview-caption="TO BE ADDED · Slot 012">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 012">
-                      <span class="art-badge">ART FILE 012</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 12</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_013.jpg" data-preview-caption="TO BE ADDED · Slot 013">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 013">
-                      <span class="art-badge">ART FILE 013</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 13</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_014.jpg" data-preview-caption="TO BE ADDED · Slot 014">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 014">
-                      <span class="art-badge">ART FILE 014</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 14</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_015.jpg" data-preview-caption="TO BE ADDED · Slot 015">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 015">
-                      <span class="art-badge">ART FILE 015</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 15</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_016.jpg" data-preview-caption="TO BE ADDED · Slot 016">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 016">
-                      <span class="art-badge">ART FILE 016</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 16</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_017.jpg" data-preview-caption="TO BE ADDED · Slot 017">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 017">
-                      <span class="art-badge">ART FILE 017</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 17</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_018.jpg" data-preview-caption="TO BE ADDED · Slot 018">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 018">
-                      <span class="art-badge">ART FILE 018</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 18</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_019.jpg" data-preview-caption="TO BE ADDED · Slot 019">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 019">
-                      <span class="art-badge">ART FILE 019</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 19</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_020.jpg" data-preview-caption="TO BE ADDED · Slot 020">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 020">
-                      <span class="art-badge">ART FILE 020</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 20</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_021.jpg" data-preview-caption="TO BE ADDED · Slot 021">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 021">
-                      <span class="art-badge">ART FILE 021</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 21</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_022.jpg" data-preview-caption="TO BE ADDED · Slot 022">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 022">
-                      <span class="art-badge">ART FILE 022</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 22</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_023.jpg" data-preview-caption="TO BE ADDED · Slot 023">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 023">
-                      <span class="art-badge">ART FILE 023</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 23</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-
-                <figure class="panel terminal art-card">
-                  <button class="art-card-trigger" type="button" data-preview-src="images/to-be-added.jpg" data-preview-title="ART_FILE_024.jpg" data-preview-caption="TO BE ADDED · Slot 024">
-                    <span class="art-media">
-                      <img src="images/to-be-added.jpg" alt="TO BE ADDED placeholder for ART FILE 024">
-                      <span class="art-badge">ART FILE 024</span>
-                    </span>
-                    <figcaption>
-                      <strong>Artwork slot 24</strong>
-                      <span>TO BE ADDED · Replace with artwork</span>
-                    </figcaption>
-                  </button>
-                </figure>
-              </div>
-            </div>
+          <div class="gallery-item" data-caption="Josh — Dragon Sketch">
+            <img src="images/gallery-02.jpg" alt="Josh Dragon Sketch" />
+            <span>IMG_02 // JOSH_SKETCH</span>
           </div>
-        </section>
+
+          <div class="gallery-item" data-caption="Josh — Colored Dragon Reference">
+            <img src="images/gallery-03.jpg" alt="Josh Colored Reference" />
+            <span>IMG_03 // JOSH_COLOR</span>
+          </div>
+
+          <div class="gallery-item" data-caption="Creature Turnaround Reference Sheet">
+            <img src="images/gallery-04.jpg" alt="Creature Turnaround Reference" />
+            <span>IMG_04 // TURNAROUND_REF</span>
+          </div>
+
+          <div class="gallery-item" data-caption="Beemim — Sketch & Color Reference">
+            <img src="images/gallery-05.jpg" alt="Beemim Sketch and Reference" />
+            <span>IMG_05 // BEEMIM_WIP</span>
+          </div>
+
+          <div class="gallery-item" data-caption="MEOWDY — Cowboy Cat Sketch">
+            <img src="images/gallery-06.jpg" alt="Meowdy Cowboy Cat Sketch" />
+            <span>IMG_06 // MEOWDY</span>
+          </div>
+
+          <div class="gallery-item" data-caption="Canine Linework Portrait">
+            <img src="images/gallery-07.jpg" alt="Canine Linework Portrait" />
+            <span>IMG_07 // WOLF_STUDY</span>
+          </div>
+
+          <div class="gallery-item" data-caption="B A A H — Sheep Sketch">
+            <img src="images/gallery-08.jpg" alt="BAAH Sheep Sketch" />
+            <span>IMG_08 // BAAH_SKETCH</span>
+          </div>
+
+          <div class="gallery-item" data-caption="Burger Sweater Dragon">
+            <img src="images/gallery-09.jpg" alt="Burger Sweater Dragon" />
+            <span>IMG_09 // BURGER_DRAGON</span>
+          </div>
+
+          <div class="gallery-item" data-caption="Olive the Mutt — Therapy Dog Reference">
+            <img src="images/gallery-10.jpg" alt="Olive the Mutt Reference" />
+            <span>IMG_10 // OLIVE_REF</span>
+          </div>
+
+          <!-- Uploaded Gallery Batch 2 (11 - 17) -->
+          <div class="gallery-item" data-caption="Purple Dragon Bust & Sketch">
+            <img src="images/gallery-11.jpg" alt="Purple Dragon Bust and Sketch" />
+            <span>IMG_11 // DRAGON_STUDY</span>
+          </div>
+
+          <div class="gallery-item" data-caption="Happy 22nd Birthday Max!">
+            <img src="images/gallery-12.jpg" alt="Happy Birthday Max Illustration" />
+            <span>IMG_12 // BDAY22MAX</span>
+          </div>
+
+          <div class="gallery-item" data-caption="FurJay — Skull Canine Bust">
+            <img src="images/gallery-13.jpg" alt="FurJay Skull Canine Bust" />
+            <span>IMG_13 // FURJAY</span>
+          </div>
+
+          <div class="gallery-item" data-caption="Darkscream, Lionstripe & Tigereye">
+            <img src="images/gallery-14.jpg" alt="Three Cats Illustration" />
+            <span>IMG_14 // JENNA2_CATS</span>
+          </div>
+
+          <div class="gallery-item" data-caption="Mass Attack Scene">
+            <img src="images/gallery-15.jpg" alt="Mass Attack Scene" />
+            <span>IMG_15 // MASS_ATTACK</span>
+          </div>
+
+          <div class="gallery-item" data-caption="Spidey2 — Bat Ponies">
+            <img src="images/gallery-16.jpg" alt="Bat Ponies Illustration" />
+            <span>IMG_16 // SPIDEY2</span>
+          </div>
+
+          <div class="gallery-item" data-caption="MintyThePanda — Happy First ArtFight!">
+            <img src="images/gallery-17.jpg" alt="MintyThePanda ArtFight Bust" />
+            <span>IMG_17 // MINTYTHEPANDA</span>
+          </div>
+
+          <!-- Remaining Archive Placeholders (Kept as TO BE ADDED) -->
+          <div class="gallery-item placeholder-card">
+            <div class="placeholder-box">
+              <span>[ TO BE ADDED ]</span>
+            </div>
+            <span>IMG_18 // PENDING</span>
+          </div>
+
+          <div class="gallery-item placeholder-card">
+            <div class="placeholder-box">
+              <span>[ TO BE ADDED ]</span>
+            </div>
+            <span>IMG_19 // PENDING</span>
+          </div>
+
+          <div class="gallery-item placeholder-card">
+            <div class="placeholder-box">
+              <span>[ TO BE ADDED ]</span>
+            </div>
+            <span>IMG_20 // PENDING</span>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <p>Sam's Art Archive</p>
-    <p><a href="index.html">Home</a> · <a href="gallery.html">Art Gallery</a> · <a href="characters.html">Characters</a> · <a href="commissions.html">Commissions</a></p>
-    <p>Personal art and character website · Updated 2026</p>
-  </footer>
-
-  <!-- Terminal pop-up modal for enlarging gallery artwork -->
-  <div class="art-modal" data-art-modal role="dialog" aria-modal="true" aria-labelledby="art-modal-title" hidden>
-    <div class="art-modal-backdrop" data-art-modal-close></div>
-    <div class="art-modal-dialog panel terminal">
-      <div class="terminal-bar art-modal-header">
-        <span class="terminal-dot" aria-hidden="true">●</span>
-        <span class="terminal-title">ART_VIEWER.exe</span>
-        <h2 id="art-modal-title" data-art-modal-title>Artwork Preview</h2>
-        <button class="art-modal-close" type="button" data-art-modal-close aria-label="Close preview">✕ Close</button>
-      </div>
-      <div class="terminal-screen art-modal-body">
-        <img src="" alt="" data-art-modal-img>
-        <p data-art-modal-caption></p>
-        <span class="terminal-cursor" aria-hidden="true">_</span>
-      </div>
+  <!-- Fullscreen Lightbox Preview -->
+  <div id="lightbox" class="modal hidden">
+    <div class="lightbox-inner">
+      <button id="close-lightbox" class="terminal-btn" type="button">[X] EXIT PREVIEW</button>
+      <img id="lightbox-img" src="" alt="Full Preview" />
+      <p id="lightbox-caption"></p>
     </div>
   </div>
+
+  <script>
+    const themeToggle = document.getElementById("theme-toggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light-mode");
+      const isLight = document.body.classList.contains("light-mode");
+      themeToggle.textContent = isLight ? "MODE: LIGHT" : "MODE: DARK";
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const closeLightbox = document.getElementById("close-lightbox");
+
+    document.querySelectorAll(".gallery-item:not(.placeholder-card)").forEach(item => {
+      item.addEventListener("click", () => {
+        const img = item.querySelector("img");
+        const caption = item.getAttribute("data-caption") || img.alt;
+        lightboxImg.src = img.src;
+        lightboxCaption.textContent = caption;
+        lightbox.classList.remove("hidden");
+      });
+    });
+
+    closeLightbox.addEventListener("click", () => {
+      lightbox.classList.add("hidden");
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.add("hidden");
+    });
+  </script>
 </body>
 </html>
