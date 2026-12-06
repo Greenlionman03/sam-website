@@ -1,142 +1,410 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A personal art, character, and commission website by Sam.">
-  <title>Sam's Art Archive | Home</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAM_ARCHIVE // TERMINAL</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body>
-  <div class="boot-loader" id="boot-loader" aria-live="polite" aria-label="Loading website">
-    <div class="boot-terminal" role="region" aria-label="DRONE_SYSTEM.exe loading terminal">
-      <div class="boot-terminal-header">
-        <span class="boot-dot" aria-hidden="true">●</span>
-        <span>DRONE_SYSTEM.exe</span>
-      </div>
-      <div class="boot-terminal-body" id="boot-terminal-lines"></div>
+<body class="dark-mode">
+  <!-- Simulated Boot Screen -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-content">
+      <p class="boot-line">&gt; INITIALIZING SAM_ARCHIVE v2.6...</p>
+      <p class="boot-line">&gt; LOADING CHARACTER DATABASES [OK]</p>
+      <p class="boot-line">&gt; MOUNTING ARTWORK DIRECTORY [OK]</p>
+      <p class="boot-line">&gt; SYSTEM READY.<span class="cursor">_</span></p>
     </div>
   </div>
 
-  <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Sam's Art Archive home"><span class="brand-mark" aria-hidden="true">⚠</span> SAM'S ART ARCHIVE</a>
-    <nav aria-label="Main navigation">
-      <ul class="nav-list">
-        <li><a aria-current="page" href="index.html">Home</a></li>
-        <li><a href="gallery.html">Art Gallery</a></li>
-        <li><a href="characters.html">Characters</a></li>
-        <li><a href="commissions.html">Commissions</a></li>
-      </ul>
+  <!-- Top Navigation & Theme Toggle -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="status-dot"></span>
+      <span>USER: SAM // ARCHIVE_NODE</span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html" class="active">[01_CHARACTERS]</a>
+      <a href="gallery.html">[02_ART_GALLERY]</a>
+      <a href="#commissions">[03_COMMISSIONS]</a>
+      <button id="theme-toggle" class="terminal-btn" type="button">MODE: DARK</button>
     </nav>
-    <button class="theme-toggle" type="button" aria-pressed="false">Switch to dark theme</button>
   </header>
 
-  <main id="main">
-    <div class="master-terminal panel" role="region" aria-label="Master archive terminal">
-      <div class="master-terminal-bar">
-        <span class="master-terminal-dot" aria-hidden="true">●</span>
-        <span class="master-terminal-title">SAM_ARCHIVE_SESSION.sh</span>
-        <span class="master-terminal-meta">PTY // 01</span>
+  <main class="container">
+    <!-- Hero Terminal Window -->
+    <section class="terminal-window hero-window">
+      <div class="window-header">
+        <span class="window-title">SYS_INTRO.EXE</span>
+        <div class="window-controls">
+          <span>_</span><span>□</span><span>×</span>
+        </div>
       </div>
-
-      <div class="master-terminal-body">
-        <section class="hero panel">
-          <p class="eyebrow">// SYSTEM ONLINE //</p>
-          <h1>Welcome to my <span>art archive</span></h1>
-          <p class="lead">A personal space for my artwork, original characters, character lore, and commission information.</p>
-          <a class="button-link" href="gallery.html">Explore the gallery</a>
-        </section>
-
-        <section class="content-section" aria-labelledby="about-heading">
-          <div class="section-heading">
-            <p class="eyebrow">// FILE 001 //</p>
-            <h2 id="about-heading">About this site</h2>
-          </div>
-
-          <div class="about-overlap-stage">
-            <article class="panel terminal about-terminal-primary" data-type-terminal="true" aria-label="Hi, I'm Sam profile terminal">
-              <div class="terminal-bar">
-                <span class="terminal-dot" aria-hidden="true">●</span>
-                <span class="terminal-title">SAM_PROFILE.txt</span>
-              </div>
-              <div class="terminal-screen" data-terminal-lines>
-                <p class="terminal-line" data-type-line="true" data-type-heading="true">Hi, I'm Sam!</p>
-                <p class="terminal-line" data-type-line="true">This website is my personal art and character archive. It brings together my artwork, original characters, stories, and commission information in one place.</p>
-                <p class="terminal-line" data-type-line="true">Visitors can browse the gallery, learn about my characters and their lore, and use the commission page to send an inquiry.</p>
-                <span class="terminal-cursor" data-terminal-cursor="true" aria-hidden="true">_</span>
-              </div>
-            </article>
-
-            <article class="panel terminal about-terminal-secondary" data-type-terminal="true" aria-label="Archive update notes terminal">
-              <div class="terminal-bar">
-                <span class="terminal-dot" aria-hidden="true">●</span>
-                <span class="terminal-title">ARCHIVE_NOTES.txt</span>
-              </div>
-              <div class="terminal-screen" data-terminal-lines>
-                <p class="terminal-line" data-type-line="true">&gt; STATUS: ACTIVE ARCHIVE</p>
-                <p class="terminal-line" data-type-line="true">Character details, artwork, commission availability, and social links can be updated as the site grows.</p>
-                <span class="terminal-cursor" data-terminal-cursor="true" aria-hidden="true">_</span>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section class="content-section" aria-labelledby="pages-heading">
-          <div class="section-heading">
-            <p class="eyebrow">// QUICK ACCESS //</p>
-            <h2 id="pages-heading">Explore the archive</h2>
-          </div>
-          <div class="card-grid">
-            <article class="panel terminal terminal-card" data-type-terminal="true">
-              <div class="terminal-bar">
-                <span class="terminal-dot" aria-hidden="true">●</span>
-                <span class="terminal-title">FILE_002.exe</span>
-              </div>
-              <div class="terminal-screen" data-terminal-lines>
-                <p class="terminal-line" data-type-line="true" data-type-heading="true">Art Gallery</p>
-                <p class="terminal-line" data-type-line="true">Browse artwork and character illustrations.</p>
-                <a class="terminal-link" href="gallery.html">&gt; Open gallery →</a>
-                <span class="terminal-cursor" data-terminal-cursor="true" aria-hidden="true">_</span>
-              </div>
-            </article>
-
-            <article class="panel terminal terminal-card" data-type-terminal="true">
-              <div class="terminal-bar">
-                <span class="terminal-dot" aria-hidden="true">●</span>
-                <span class="terminal-title">FILE_003.exe</span>
-              </div>
-              <div class="terminal-screen" data-terminal-lines>
-                <p class="terminal-line" data-type-line="true" data-type-heading="true">Art Commissions</p>
-                <p class="terminal-line" data-type-line="true">Review commission information and send an inquiry.</p>
-                <a class="terminal-link" href="commissions.html">&gt; Commission information →</a>
-                <span class="terminal-cursor" data-terminal-cursor="true" aria-hidden="true">_</span>
-              </div>
-            </article>
-
-            <article class="panel terminal terminal-card" data-type-terminal="true">
-              <div class="terminal-bar">
-                <span class="terminal-dot" aria-hidden="true">●</span>
-                <span class="terminal-title">FILE_004.exe</span>
-              </div>
-              <div class="terminal-screen" data-terminal-lines>
-                <p class="terminal-line" data-type-line="true" data-type-heading="true">Characters &amp; Lore</p>
-                <p class="terminal-line" data-type-line="true">Discover original characters and story notes.</p>
-                <a class="terminal-link" href="characters.html">&gt; View character entries →</a>
-                <span class="terminal-cursor" data-terminal-cursor="true" aria-hidden="true">_</span>
-              </div>
-            </article>
-          </div>
-        </section>
+      <div class="window-body">
+        <h1 class="typing-header" data-text="WELCOME TO SAM'S CREATIVE ARCHIVE"></h1>
+        <p class="subtitle">Original characters, worldbuilding lore, and illustration logs.<span class="cursor">_</span></p>
+        <div class="quick-stats">
+          <span>ACTIVE_ROSTER: 07</span>
+          <span>GALLERY_FILES: 17</span>
+          <span>COMMISSIONS: OPEN</span>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <!-- Character Roster Directory -->
+    <section class="terminal-window">
+      <div class="window-header">
+        <span class="window-title">DIRECTORY // CHARACTER_ROSTER</span>
+        <div class="window-controls">
+          <span>_</span><span>□</span><span>×</span>
+        </div>
+      </div>
+      <div class="window-body">
+        <p class="section-hint">&gt; SELECT ANY CHARACTER FILE TO INSPECT LORE &amp; GALLERY:</p>
+
+        <div class="character-grid">
+          <!-- 01: DIESEL -->
+          <article class="char-card" data-char="diesel">
+            <div class="char-thumb">
+              <img src="images/diesel-01.jpg" alt="Diesel Thumbnail" />
+            </div>
+            <div class="char-meta">
+              <span class="char-id">FILE_01</span>
+              <h3>DIESEL</h3>
+              <p class="char-tag">6 IMAGES LOGGED</p>
+            </div>
+          </article>
+
+          <!-- 02: A.C.A.I. -->
+          <article class="char-card" data-char="acai">
+            <div class="char-thumb">
+              <img src="images/acai-01.jpg" alt="A.C.A.I. Thumbnail" />
+            </div>
+            <div class="char-meta">
+              <span class="char-id">FILE_02</span>
+              <h3>A.C.A.I.</h3>
+              <p class="char-tag">8 IMAGES LOGGED</p>
+            </div>
+          </article>
+
+          <!-- 03: ROSEMARY -->
+          <article class="char-card" data-char="rosemary">
+            <div class="char-thumb">
+              <img src="images/rosemary-01.jpg" alt="Rosemary Thumbnail" />
+            </div>
+            <div class="char-meta">
+              <span class="char-id">FILE_03</span>
+              <h3>ROSEMARY</h3>
+              <p class="char-tag">2 IMAGES LOGGED</p>
+            </div>
+          </article>
+
+          <!-- 04: DANNY DANIEL -->
+          <article class="char-card" data-char="danny">
+            <div class="char-thumb">
+              <img src="images/danny-daniel-01.jpg" alt="Danny Daniel Thumbnail" />
+            </div>
+            <div class="char-meta">
+              <span class="char-id">FILE_04</span>
+              <h3>DANNY DANIEL</h3>
+              <p class="char-tag">8 IMAGES LOGGED</p>
+            </div>
+          </article>
+
+          <!-- 05: RIKU VARTEZ -->
+          <article class="char-card" data-char="riku">
+            <div class="char-thumb">
+              <img src="images/riku-vartez-01.jpg" alt="Riku Vartez Thumbnail" />
+            </div>
+            <div class="char-meta">
+              <span class="char-id">FILE_05</span>
+              <h3>RIKU VARTEZ</h3>
+              <p class="char-tag">8 IMAGES LOGGED</p>
+            </div>
+          </article>
+
+          <!-- 06: GUS (TO BE ADDED) -->
+          <article class="char-card" data-char="gus">
+            <div class="char-thumb placeholder-box">
+              <span>[ TO BE ADDED ]</span>
+            </div>
+            <div class="char-meta">
+              <span class="char-id">FILE_06</span>
+              <h3>GUS</h3>
+              <p class="char-tag">PENDING UPLOAD</p>
+            </div>
+          </article>
+
+          <!-- 07: TYLER (TO BE ADDED) -->
+          <article class="char-card" data-char="tyler">
+            <div class="char-thumb placeholder-box">
+              <span>[ TO BE ADDED ]</span>
+            </div>
+            <div class="char-meta">
+              <span class="char-id">FILE_07</span>
+              <h3>TYLER</h3>
+              <p class="char-tag">PENDING UPLOAD</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nested Lore & Commissions Section -->
+    <section id="commissions" class="terminal-window nested-window">
+      <div class="window-header">
+        <span class="window-title">COMMISSIONS_INFO.TXT</span>
+        <div class="window-controls">
+          <span>_</span><span>□</span><span>×</span>
+        </div>
+      </div>
+      <div class="window-body">
+        <p>&gt; STATUS: <strong>OPEN FOR INQUIRIES</strong></p>
+        <p>&gt; OFFERINGS: Character Reference Sheets, Busts/Icons, Full-Body Illustrations, Custom Creature Designs.</p>
+        <p>&gt; CONTACT: Reach out via social links or DM with character refs &amp; pose notes.<span class="cursor">_</span></p>
+      </div>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <p>Sam's Art Archive</p>
-    <p><a href="index.html">Home</a> · <a href="gallery.html">Art Gallery</a> · <a href="characters.html">Characters</a> · <a href="commissions.html">Commissions</a></p>
-    <p>Personal art and character website · Updated 2026</p>
-  </footer>
+  <!-- Character Inspection Modal -->
+  <div id="char-modal" class="modal hidden">
+    <div class="terminal-window modal-window">
+      <div class="window-header">
+        <span id="modal-char-title" class="window-title">CHARACTER_FILE.DAT</span>
+        <button id="close-char-modal" class="terminal-btn small" type="button">[X] CLOSE</button>
+      </div>
+      <div class="window-body modal-body">
+        <div class="modal-lore">
+          <h2 id="modal-char-name">CHARACTER NAME</h2>
+          <p id="modal-char-subtitle" class="char-subtitle"></p>
+          <p id="modal-char-bio" class="char-bio"></p>
+        </div>
+
+        <div class="modal-slider">
+          <div class="slider-viewport" id="modal-slider-viewport">
+            <!-- Populated dynamically via JS -->
+          </div>
+          <div class="slider-controls">
+            <button id="prev-slide" class="terminal-btn" type="button">&lt; PREV</button>
+            <span id="slide-counter">1 / 1</span>
+            <button id="next-slide" class="terminal-btn" type="button">NEXT &gt;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox Preview -->
+  <div id="lightbox" class="modal hidden">
+    <div class="lightbox-inner">
+      <button id="close-lightbox" class="terminal-btn" type="button">[X] EXIT PREVIEW</button>
+      <img id="lightbox-img" src="" alt="Full Preview" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    // Character Database
+    const characterData = {
+      diesel: {
+        name: "DIESEL",
+        subtitle: "STATUS: ACTIVE // 6 ARCHIVED FILES",
+        bio: "Character profile and visual gallery for Diesel.",
+        images: [
+          { src: "images/diesel-01.jpg", caption: "Diesel — Portrait / Icon" },
+          { src: "images/diesel-02.jpg", caption: "Diesel — Reference Sheet 2.0" },
+          { src: "images/diesel-03.jpg", caption: "Diesel — Cardigan Illustration" },
+          { src: "images/diesel-04.jpg", caption: "Diesel — 'Can you lock the fuck in'" },
+          { src: "images/diesel-05.jpg", caption: "Diesel — Oil Barrel Sketch" },
+          { src: "images/diesel-06.jpg", caption: "Diesel — Resting Sketch" }
+        ]
+      },
+      acai: {
+        name: "A.C.A.I. (A-Kai)",
+        subtitle: "STATUS: ACTIVE // 8 ARCHIVED FILES",
+        bio: "Frankensteined together by Caine with animatronic-like features, big paws, and a glitchy/scale tail. Mute—communicates via floating emoticons, ASL, and facial expressions.",
+        images: [
+          { src: "images/acai-01.jpg", caption: "A.C.A.I. — Portrait Bust" },
+          { src: "images/acai-02.jpg", caption: "A.C.A.I. — Full Character Reference Sheet" },
+          { src: "images/acai-03.jpg", caption: "A.C.A.I. — Rain Cloud Mood" },
+          { src: "images/acai-04.jpg", caption: "A.C.A.I. — Expression Study Sheet" },
+          { src: "images/acai-05.jpg", caption: "A.C.A.I. — Winged Form ('Something's wrong...')" },
+          { src: "images/acai-06.jpg", caption: "A.C.A.I. — 'Say Goodbye In My Dreams'" },
+          { src: "images/acai-07.jpg", caption: "A.C.A.I. — Winged Action Sketch" },
+          { src: "images/acai-08.jpg", caption: "A.C.A.I. — Spiked Collar Sketch" }
+        ]
+      },
+      rosemary: {
+        name: "ROSEMARY ('Sweet Zoe Jane')",
+        subtitle: "STATUS: ACTIVE // 2 ARCHIVED FILES",
+        bio: "Character profile and visual gallery for Rosemary.",
+        images: [
+          { src: "images/rosemary-01.jpg", caption: "Rosemary — Full-Body Reference ('Sweet Zoe Jane')" },
+          { src: "images/rosemary-02.jpg", caption: "Rosemary — 'Daddy look!' Cape Sketch" }
+        ]
+      },
+      danny: {
+        name: "DANNY DANIEL",
+        subtitle: "STATUS: ACTIVE // 8 ARCHIVED FILES",
+        bio: "Character profile, hoodie palette variants, and desk sketches for Danny Daniel.",
+        images: [
+          { src: "images/danny-daniel-01.jpg", caption: "Danny Daniel — Laptop Icon (BNF)" },
+          { src: "images/danny-daniel-02.jpg", caption: "Danny Daniel — Full Body (Blue Hoodie)" },
+          { src: "images/danny-daniel-03.jpg", caption: "Danny Daniel — Full Body (Red Hoodie)" },
+          { src: "images/danny-daniel-04.jpg", caption: "Danny Daniel — Full Body (Purple Hoodie Alt 1)" },
+          { src: "images/danny-daniel-05.jpg", caption: "Danny Daniel — Full Body (Purple Hoodie Alt 2)" },
+          { src: "images/danny-daniel-06.jpg", caption: "Danny Daniel — 'Calc Crashed' Desk Sketch" },
+          { src: "images/danny-daniel-07.jpg", caption: "Danny Daniel — Linework Bust Study" },
+          { src: "images/danny-daniel-08.jpg", caption: "Danny Daniel — Expression & Pose Sketches" }
+        ]
+      },
+      riku: {
+        name: "RIKU VARTEZ",
+        subtitle: "PRONOUNS: THEY/HE/IT // 8 ARCHIVED FILES",
+        bio: "Summit Fury x Night Fury hybrid with a smaller-than-normal tail fin and shoulder/wing scars.",
+        images: [
+          { src: "images/riku-vartez-01.jpg", caption: "Riku Vartez — Close-Up Portrait" },
+          { src: "images/riku-vartez-02.jpg", caption: "Riku Vartez — Full Reference Sheet" },
+          { src: "images/riku-vartez-03.jpg", caption: "Riku Vartez — Toothy Grin Study" },
+          { src: "images/riku-vartez-04.jpg", caption: "Riku Vartez — Hug Illustration" },
+          { src: "images/riku-vartez-05.jpg", caption: "Riku Vartez — Resting Sketch" },
+          { src: "images/riku-vartez-06.jpg", caption: "Riku & Hale — Sunset Illustration" },
+          { src: "images/riku-vartez-07.jpg", caption: "Riku Vartez — Linework Pose Sketch" },
+          { src: "images/riku-vartez-08.jpg", caption: "Riku Vartez — Flight Sketch" }
+        ]
+      },
+      gus: {
+        name: "GUS",
+        subtitle: "STATUS: TO BE ADDED",
+        bio: "Character file initialized. Artwork and reference sheets pending upload.",
+        images: []
+      },
+      tyler: {
+        name: "TYLER",
+        subtitle: "STATUS: TO BE ADDED",
+        bio: "Character file initialized. Artwork and reference sheets pending upload.",
+        images: []
+      }
+    };
+
+    // Boot Screen Dismissal
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        const boot = document.getElementById("boot-screen");
+        if (boot) boot.classList.add("fade-out");
+      }, 900);
+    });
+
+    // Typing Animation
+    document.querySelectorAll(".typing-header").forEach(el => {
+      const fullText = el.getAttribute("data-text") || "";
+      let idx = 0;
+      const interval = setInterval(() => {
+        el.textContent += fullText.charAt(idx);
+        idx++;
+        if (idx >= fullText.length) clearInterval(interval);
+      }, 45);
+    });
+
+    // Light / Dark Mode Toggle
+    const themeToggle = document.getElementById("theme-toggle");
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light-mode");
+      const isLight = document.body.classList.contains("light-mode");
+      themeToggle.textContent = isLight ? "MODE: LIGHT" : "MODE: DARK";
+    });
+
+    // Character Modal & Slider Logic
+    const charModal = document.getElementById("char-modal");
+    const closeCharModal = document.getElementById("close-char-modal");
+    const modalCharTitle = document.getElementById("modal-char-title");
+    const modalCharName = document.getElementById("modal-char-name");
+    const modalCharSubtitle = document.getElementById("modal-char-subtitle");
+    const modalCharBio = document.getElementById("modal-char-bio");
+    const sliderViewport = document.getElementById("modal-slider-viewport");
+    const slideCounter = document.getElementById("slide-counter");
+    const prevSlideBtn = document.getElementById("prev-slide");
+    const nextSlideBtn = document.getElementById("next-slide");
+
+    let currentImages = [];
+    let currentSlideIndex = 0;
+
+    function renderSlide() {
+      sliderViewport.innerHTML = "";
+      if (currentImages.length === 0) {
+        sliderViewport.innerHTML = `<div class="placeholder-box large"><span>[ TO BE ADDED ]</span></div>`;
+        slideCounter.textContent = "0 / 0";
+        return;
+      }
+      const item = currentImages[currentSlideIndex];
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.caption;
+      img.title = "Click to expand";
+      img.addEventListener("click", () => openLightbox(item.src, item.caption));
+
+      const cap = document.createElement("p");
+      cap.className = "slide-caption";
+      cap.textContent = item.caption;
+
+      sliderViewport.appendChild(img);
+      sliderViewport.appendChild(cap);
+      slideCounter.textContent = `${currentSlideIndex + 1} / ${currentImages.length}`;
+    }
+
+    document.querySelectorAll(".char-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const key = card.getAttribute("data-char");
+        const data = characterData[key];
+        if (!data) return;
+
+        modalCharTitle.textContent = `FILE // ${data.name}`;
+        modalCharName.textContent = data.name;
+        modalCharSubtitle.textContent = data.subtitle;
+        modalCharBio.textContent = data.bio;
+        currentImages = data.images;
+        currentSlideIndex = 0;
+        renderSlide();
+        charModal.classList.remove("hidden");
+      });
+    });
+
+    prevSlideBtn.addEventListener("click", () => {
+      if (currentImages.length === 0) return;
+      currentSlideIndex = (currentSlideIndex - 1 + currentImages.length) % currentImages.length;
+      renderSlide();
+    });
+
+    nextSlideBtn.addEventListener("click", () => {
+      if (currentImages.length === 0) return;
+      currentSlideIndex = (currentSlideIndex + 1) % currentImages.length;
+      renderSlide();
+    });
+
+    closeCharModal.addEventListener("click", () => {
+      charModal.classList.add("hidden");
+    });
+
+    // Lightbox Logic
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const closeLightbox = document.getElementById("close-lightbox");
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.remove("hidden");
+    }
+
+    closeLightbox.addEventListener("click", () => {
+      lightbox.classList.add("hidden");
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === charModal) charModal.classList.add("hidden");
+      if (e.target === lightbox) lightbox.classList.add("hidden");
+    });
+  </script>
 </body>
 </html>
