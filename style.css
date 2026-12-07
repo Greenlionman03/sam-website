@@ -232,8 +232,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(1rem,4vw,3rem)}
 .terminal-link:hover{color:#fff}
 .terminal-cursor{
   display:inline-block;
-  margin-top:.25rem;
-  align-self:flex-start;
+  margin-left:.15rem;
   color:var(--yellow);
   font-weight:800;
   animation:terminal-blink 1s steps(1,end) infinite;
@@ -279,6 +278,34 @@ main{max-width:1240px;margin:0 auto;padding:clamp(1rem,4vw,3rem)}
   display:flex;
   flex-direction:column;
   min-width:0;
+}
+.char-lore-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  flex-wrap:wrap;
+  margin-bottom:.35rem;
+}
+.char-lore-header .terminal-heading{margin:0}
+.char-skip-btn{
+  border:1px solid var(--yellow);
+  background:#121318;
+  color:var(--yellow);
+  border-radius:.3rem;
+  padding:.3rem .65rem;
+  font-family:var(--terminal-font);
+  font-size:.78rem;
+  font-weight:700;
+  cursor:pointer;
+}
+.char-skip-btn:hover:not(:disabled){
+  background:var(--yellow);
+  color:#111;
+}
+.char-skip-btn:disabled{
+  opacity:.4;
+  cursor:default;
 }
 .char-lore-scroll{
   max-height:390px;
