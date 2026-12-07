@@ -1,507 +1,221 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const prefersReducedMotion =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Theme Toggle (Light / Dark)
+  const htmlEl = document.documentElement;
+  const themeBtn = document.getElementById("theme-toggle");
+  const savedTheme = localStorage.getItem("sam_theme") || "dark";
 
-  // 1. Light / Dark theme toggle
-  const themeToggle = document.querySelector(".theme-toggle");
-  if (themeToggle) {
-    const savedDark = localStorage.getItem("samsArchiveDarkTheme") === "true";
+  function applyTheme(theme) {
+    htmlEl.setAttribute("data-theme", theme);
+    localStorage.setItem("sam_theme", theme);
+    if (themeBtn) {
+      themeBtn.textContent = `[MODE: ${theme.toUpperCase()}]`;
+    }
+  }
 
-    function applyDarkTheme(isDark) {
-      document.body.classList.toggle("dark-theme", isDark);
-      themeToggle.setAttribute("aria-pressed", String(isDark));
-      themeToggle.textContent = isDark ? "Switch to light theme" : "Switch to dark theme";
+  applyTheme(savedTheme);
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+  }
+
+  // Simulated Boot Screen (Index)
+  const bootScreen = document.getElementById("boot-screen");
+  const bootLog = document.getElementById("boot-log");
+  const skipBootBtn = document.getElementById("skip-boot");
+
+  function finishBoot() {
+    if (bootScreen) {
+      bootScreen.classList.add("hidden");
+    }
+    startHeroTyping();
+  }
+
+  if (bootScreen && bootLog) {
+    const lines = [
+      "[OK] Mounting /dev/sam_archive...",
+      "[OK] Loading character dossiers...",
+      "[OK] Verifying gallery slider modules...",
+      "READY."
+    ];
+    let idx = 0;
+
+    function stepBoot() {
+      if (idx < lines.length) {
+        const lineEl = document.createElement("div");
+        lineEl.textContent = lines[idx];
+        bootLog.appendChild(lineEl);
+        idx += 1;
+        setTimeout(stepBoot, 260);
+      } else {
+        setTimeout(finishBoot, 300);
+      }
     }
 
-    applyDarkTheme(savedDark);
-
-    themeToggle.addEventListener("click", () => {
-      const nextDark = !document.body.classList.contains("dark-theme");
-      localStorage.setItem("samsArchiveDarkTheme", String(nextDark));
-      applyDarkTheme(nextDark);
-    });
-  }
-
-  // 2. Scroll-triggered typewriter animation for terminal cards
-  function runTerminalTyping(terminalEl) {
-    if (!terminalEl || terminalEl.dataset.typedStarted === "true") return;
-    terminalEl.dataset.typedStarted = "true";
-
-    const lines = Array.from(terminalEl.querySelectorAll('[data-type-line="true"]'));
-    const cursor = terminalEl.querySelector('[data-terminal-cursor="true"]');
-    const linkEl = terminalEl.querySelector(".terminal-link");
-    const openBtn = terminalEl.querySelector(".char-open-btn");
-
-    const entries = lines.map((el) => ({
-      el,
-      fullText: el.textContent.trim()
-    }));
-
-    if (prefersReducedMotion) {
-      entries.forEach(({ el, fullText }) => {
-        el.textContent = fullText;
-        el.style.visibility = "visible";
-      });
-      if (linkEl) linkEl.style.visibility = "visible";
-      if (openBtn) openBtn.style.visibility = "visible";
-      if (cursor) cursor.style.visibility = "visible";
-      return;
+    if (skipBootBtn) {
+      skipBootBtn.addEventListener("click", finishBoot);
     }
+    stepBoot();
+  } else {
+    startHeroTyping();
+  }
 
-    entries.forEach(({ el }) => {
-      el.textContent = "";
-      el.style.visibility = "visible";
-    });
-    if (linkEl) linkEl.style.visibility = "hidden";
-    if (openBtn) openBtn.style.visibility = "hidden";
-    if (cursor) cursor.style.visibility = "visible";
+  // Hero Typing Animation
+  function startHeroTyping() {
+    const heroEl = document.getElementById("hero-typed");
+    if (!heroEl || heroEl.dataset.typedDone === "true") return;
+    heroEl.dataset.typedDone = "true";
+    const fullText = heroEl.dataset.text || "";
+    heroEl.textContent = "";
+    let i = 0;
 
-    let lineIdx = 0;
-
-    function typeNextLine() {
-      if (lineIdx >= entries.length) {
-        if (linkEl) linkEl.style.visibility = "visible";
-        if (openBtn) openBtn.style.visibility = "visible";
-        return;
+    function typeChar() {
+      if (i < fullText.length) {
+        heroEl.textContent += fullText.charAt(i);
+        i += 1;
+        setTimeout(typeChar, 22);
       }
-
-      const { el, fullText } = entries[lineIdx];
-      lineIdx += 1;
-
-      if (cursor && cursor.parentNode) {
-        el.insertAdjacentElement("afterend", cursor);
-      }
-
-      let charIdx = 0;
-      const isHeading = el.hasAttribute("data-type-heading");
-      const speed = isHeading ? 28 : 16;
-
-      function stepChar() {
-        if (charIdx < fullText.length) {
-          el.textContent = fullText.slice(0, charIdx + 1);
-          charIdx += 1;
-          window.setTimeout(stepChar, speed);
-        } else {
-          window.setTimeout(typeNextLine, isHeading ? 160 : 110);
-        }
-      }
-
-      stepChar();
     }
-
-    typeNextLine();
+    typeChar();
   }
 
-  const scrollTerminals = Array.from(document.querySelectorAll('[data-type-terminal="true"]'));
-  const pendingTerminals = new Set(scrollTerminals);
+  // Scroll-Triggered Typing Animation
+  const scrollTargets = document.querySelectorAll(".scroll-type");
+  scrollTargets.forEach((el) => {
+    el.dataset.fullText = el.textContent.trim();
+    el.textContent = "";
+  });
 
-  function revealVisibleTerminals() {
-    const vh = window.innerHeight || document.documentElement.clientHeight;
-    pendingTerminals.forEach((term) => {
-      const rect = term.getBoundingClientRect();
-      if (rect.top < vh * 0.92 && rect.bottom > 0) {
-        pendingTerminals.delete(term);
-        runTerminalTyping(term);
-      }
-    });
-  }
-
-  if (!prefersReducedMotion) {
-    scrollTerminals.forEach((term) => {
-      term.querySelectorAll('[data-type-line="true"]').forEach((line) => {
-        line.style.visibility = "hidden";
-      });
-      const linkEl = term.querySelector(".terminal-link");
-      const openBtn = term.querySelector(".char-open-btn");
-      if (linkEl) linkEl.style.visibility = "hidden";
-      if (openBtn) openBtn.style.visibility = "hidden";
-    });
-  }
-
-  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+  if ("IntersectionObserver" in window && scrollTargets.length > 0) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const target = entry.target;
-            pendingTerminals.delete(target);
-            observer.unobserve(target);
-            runTerminalTyping(target);
+            const el = entry.target;
+            if (el.dataset.animated === "true") return;
+            el.dataset.animated = "true";
+            const text = el.dataset.fullText || "";
+            let pos = 0;
+            const timer = setInterval(() => {
+              el.textContent += text.charAt(pos);
+              pos += 1;
+              if (pos >= text.length) {
+                clearInterval(timer);
+              }
+            }, 14);
+            observer.unobserve(el);
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.2 }
     );
-    scrollTerminals.forEach((term) => observer.observe(term));
-  }
-
-  window.addEventListener("scroll", revealVisibleTerminals, { passive: true });
-  window.addEventListener("resize", revealVisibleTerminals, { passive: true });
-
-  // 3. Boot / Loading screen overlay
-  const loader = document.getElementById("boot-loader");
-  const linesContainer = document.getElementById("boot-terminal-lines");
-
-  function finishLoading() {
-    document.body.classList.remove("is-loading");
-    if (loader) {
-      loader.classList.add("is-done");
-      window.setTimeout(() => {
-        loader.setAttribute("hidden", "");
-      }, 600);
-    }
-    revealVisibleTerminals();
-  }
-
-  if (loader && linesContainer) {
-    const isSameSiteNavigation =
-      document.referrer &&
-      new URL(document.referrer).origin === window.location.origin;
-
-    if (isSameSiteNavigation || prefersReducedMotion) {
-      finishLoading();
-    } else {
-      document.body.classList.add("is-loading");
-      const lines = [
-        "> Loading database...",
-        "> Establishing connection...",
-        "> Connection established.",
-        "> Welcome, user.",
-        "",
-        "This website is a customizable archive for your characters, stories, artwork, lore, and other content."
-      ];
-      const cursor = document.createElement("span");
-      cursor.className = "boot-cursor";
-      cursor.setAttribute("aria-hidden", "true");
-      cursor.textContent = "_";
-      let lineIndex = 0;
-
-      function showNextLine() {
-        if (lineIndex >= lines.length) {
-          window.setTimeout(finishLoading, 650);
-          return;
-        }
-        const text = lines[lineIndex];
-        lineIndex += 1;
-
-        const p = document.createElement("p");
-        if (text === "") {
-          p.className = "boot-line";
-          p.innerHTML = "&nbsp;";
-          linesContainer.appendChild(p);
-          window.setTimeout(showNextLine, 180);
-          return;
-        }
-        const isSummaryLine = text.startsWith("This website is a customizable archive");
-        p.className = isSummaryLine ? "boot-line boot-line-highlight" : "boot-line";
-        if (cursor.parentNode) cursor.parentNode.removeChild(cursor);
-        linesContainer.appendChild(p);
-
-        let charIndex = 0;
-        const typeSpeed = isSummaryLine ? 18 : 26;
-
-        function typeChar() {
-          if (charIndex < text.length) {
-            p.textContent = text.slice(0, charIndex + 1);
-            charIndex += 1;
-            window.setTimeout(typeChar, typeSpeed);
-          } else {
-            p.appendChild(cursor);
-            window.setTimeout(showNextLine, isSummaryLine ? 450 : 260);
-          }
-        }
-        typeChar();
-      }
-      showNextLine();
-    }
+    scrollTargets.forEach((el) => observer.observe(el));
   } else {
-    revealVisibleTerminals();
+    scrollTargets.forEach((el) => {
+      el.textContent = el.dataset.fullText || "";
+    });
   }
 
-  // 4. Gallery carousel slider
-  const carousel = document.querySelector("[data-gallery-carousel]");
-  if (carousel) {
-    const track = carousel.querySelector("[data-gallery-track]");
-    const prevBtn = carousel.querySelector("[data-gallery-prev]");
-    const nextBtn = carousel.querySelector("[data-gallery-next]");
-    const statusEl = carousel.querySelector("[data-gallery-status]");
-    const cards = track ? Array.from(track.querySelectorAll(".art-card")) : [];
-    let currentIndex = 0;
+  // Gallery Slider & Modal Preview
+  const sliderTrack = document.getElementById("slider-track");
+  if (sliderTrack) {
+    // Simple SVG data-URI placeholders for immediate local/static rendering
+    const makePlaceholder = (label, accent) => {
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'><rect width='600' height='400' fill='#14171d'/><rect x='18' y='18' width='564' height='364' fill='none' stroke='${encodeURIComponent(accent)}' stroke-width='3'/><text x='300' y='190' fill='${encodeURIComponent(accent)}' font-family='monospace' font-size='24' text-anchor='middle'>${label}</text><text x='300' y='225' fill='#b8a44c' font-family='monospace' font-size='14' text-anchor='middle'>REPLACE WITH ARTWORK</text></svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${svg}`;
+    };
 
-    function getVisibleCount() {
-      if (window.innerWidth <= 560) return 1;
-      if (window.innerWidth <= 850) return 2;
-      return 3;
-    }
-
-    function updateSlider() {
-      if (!track || cards.length === 0) return;
-      const visible = getVisibleCount();
-      const maxIndex = Math.max(0, cards.length - visible);
-      currentIndex = Math.min(Math.max(0, currentIndex), maxIndex);
-
-      const cardWidth = cards[0].getBoundingClientRect().width;
-      const gap = parseFloat(window.getComputedStyle(track).gap) || 16;
-      const offset = currentIndex * (cardWidth + gap);
-      track.style.transform = `translateX(-${offset}px)`;
-
-      if (prevBtn) prevBtn.disabled = currentIndex === 0;
-      if (nextBtn) nextBtn.disabled = currentIndex >= maxIndex;
-      if (statusEl) {
-        statusEl.textContent = `Showing ${currentIndex + 1}–${Math.min(cards.length, currentIndex + visible)} of ${cards.length}`;
+    const slides = [
+      {
+        title: "PLATE_01 // ARCHIVE_PROTAGONIST",
+        caption: "Placeholder artwork 01 — Character concept & terminal study.",
+        src: makePlaceholder("PLATE 01", "#ffd426")
+      },
+      {
+        title: "PLATE_02 // NIGHT_COURIER",
+        caption: "Placeholder artwork 02 — Outer district dispatch illustration.",
+        src: makePlaceholder("PLATE 02", "#ffd426")
+      },
+      {
+        title: "PLATE_03 // COMMISSION_SAMPLE",
+        caption: "Placeholder artwork 03 — Commission piece & color test.",
+        src: makePlaceholder("PLATE 03", "#ffd426")
       }
-    }
+    ];
 
-    if (prevBtn) {
-      prevBtn.addEventListener("click", () => {
-        currentIndex -= 1;
-        updateSlider();
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        currentIndex += 1;
-        updateSlider();
-      });
-    }
-    window.addEventListener("resize", updateSlider, { passive: true });
-    updateSlider();
-  }
+    let activeIndex = 0;
 
-  // 5. Artwork preview modal (terminal pop-up)
-  const modal = document.querySelector("[data-art-modal]");
-  if (modal) {
-    const modalImg = modal.querySelector("[data-art-modal-img]");
-    const modalTitle = modal.querySelector("[data-art-modal-title]");
-    const modalCaption = modal.querySelector("[data-art-modal-caption]");
-    const closeBtns = Array.from(modal.querySelectorAll("[data-art-modal-close]"));
-    let lastFocused = null;
+    const modal = document.getElementById("image-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalImg = document.getElementById("modal-img");
+    const modalCaption = document.getElementById("modal-caption");
+    const closeModalBtn = document.getElementById("close-modal");
 
-    function openModal(trigger) {
-      lastFocused = trigger;
-      if (modalImg) {
-        modalImg.src = trigger.dataset.previewSrc || "";
-        modalImg.alt = trigger.dataset.previewTitle || "Artwork preview";
-      }
-      if (modalTitle) modalTitle.textContent = trigger.dataset.previewTitle || "Artwork Preview";
-      if (modalCaption) modalCaption.textContent = trigger.dataset.previewCaption || "";
-      modal.removeAttribute("hidden");
-      const closeBtn = modal.querySelector(".art-modal-close");
-      if (closeBtn) closeBtn.focus();
+    function openModal(slide) {
+      if (!modal) return;
+      modalTitle.textContent = slide.title;
+      modalImg.src = slide.src;
+      modalImg.alt = slide.caption;
+      modalCaption.textContent = slide.caption;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
     }
 
     function closeModal() {
-      modal.setAttribute("hidden", "");
-      if (modalImg) modalImg.src = "";
-      if (lastFocused) lastFocused.focus();
+      if (!modal) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
     }
 
-    document.querySelectorAll(".art-card-trigger").forEach((btn) => {
-      btn.addEventListener("click", () => openModal(btn));
-    });
-    closeBtns.forEach((btn) => btn.addEventListener("click", closeModal));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modal.hasAttribute("hidden")) closeModal();
-    });
-  }
-
-  // 6. Character filing cabinet & mini-galleries (24 slots)
-  const charViewer = document.querySelector("[data-char-viewer]");
-  if (charViewer) {
-    const characterData = {
-      gus: {
-        path: "CHAR_001 // GUS.dir",
-        name: "Gus",
-        lore: "A Jolteon character. Add Gus's personality, backstory, relationships, and lore notes here.",
-        images: [
-          { src: "images/gus-placeholder.jpg", alt: "Gus main file image", caption: "GUS_01.jpg — Primary character file" },
-          { src: "images/to-be-added.jpg", alt: "Gus extra gallery slot", caption: "GUS_02.jpg — TO BE ADDED (swap with extra Gus art)" }
-        ]
-      },
-      tyler: {
-        path: "CHAR_002 // TYLER.dir",
-        name: "Tyler",
-        lore: "A black Umbreon × Jolteon hybrid. Add Tyler's lore, personality, and character information here.",
-        images: [
-          { src: "images/tyler-placeholder.jpg", alt: "Tyler main file image", caption: "TYLER_01.jpg — Primary character file" },
-          { src: "images/to-be-added.jpg", alt: "Tyler extra gallery slot", caption: "TYLER_02.jpg — TO BE ADDED (swap with extra Tyler art)" }
-        ]
-      }
-    };
-
-    for (let i = 3; i <= 24; i += 1) {
-      const num = String(i).padStart(3, "0");
-      characterData[`char_${num}`] = {
-        path: `CHAR_${num} // TO_BE_ADDED.dir`,
-        name: "TO BE ADDED",
-        lore: `Character slot ${num} — add character name, lore, and images here.`,
-        images: [
-          {
-            src: "images/to-be-added.jpg",
-            alt: `TO BE ADDED character slot ${num}`,
-            caption: `CHAR_${num}_01.jpg — TO BE ADDED`
-          }
-        ]
-      };
-    }
-
-    const folderCards = Array.from(document.querySelectorAll(".character-folder-card"));
-    const selectBtns = Array.from(document.querySelectorAll("[data-select-char]"));
-    const pathEl = charViewer.querySelector("[data-char-viewer-path]");
-    const nameEl = charViewer.querySelector("[data-char-viewer-name]");
-    const captionEl = charViewer.querySelector("[data-char-viewer-caption]");
-    const loreEl = charViewer.querySelector("[data-char-viewer-lore]");
-    const stageImg = charViewer.querySelector("[data-char-stage-img]");
-    const counterEl = charViewer.querySelector("[data-char-counter]");
-    const thumbsEl = charViewer.querySelector("[data-char-thumbs]");
-    const prevCharBtn = charViewer.querySelector("[data-char-prev]");
-    const nextCharBtn = charViewer.querySelector("[data-char-next]");
-
-    let activeCharId = "gus";
-    let activeImgIdx = 0;
-
-    function renderMiniGallery() {
-      const charObj = characterData[activeCharId] || characterData.gus;
-      const imgs = charObj.images;
-      activeImgIdx = Math.min(Math.max(0, activeImgIdx), imgs.length - 1);
-      const current = imgs[activeImgIdx];
-
-      if (pathEl) pathEl.textContent = charObj.path;
-      if (nameEl) nameEl.textContent = charObj.name;
-      if (loreEl) loreEl.textContent = charObj.lore;
-      if (stageImg) {
-        stageImg.src = current.src;
-        stageImg.alt = current.alt;
-      }
-      if (captionEl) captionEl.textContent = current.caption;
-      if (counterEl) counterEl.textContent = `${activeImgIdx + 1} / ${imgs.length}`;
-      if (prevCharBtn) prevCharBtn.disabled = imgs.length <= 1;
-      if (nextCharBtn) nextCharBtn.disabled = imgs.length <= 1;
-
-      folderCards.forEach((card) => {
-        const match = card.dataset.charId === activeCharId;
-        card.classList.toggle("is-selected", match);
-        const btn = card.querySelector("[data-select-char]");
-        if (btn) btn.setAttribute("aria-pressed", String(match));
-      });
-
-      if (thumbsEl) {
-        thumbsEl.innerHTML = "";
-        imgs.forEach((item, idx) => {
-          const thumbBtn = document.createElement("button");
-          thumbBtn.type = "button";
-          thumbBtn.className = "char-thumb-btn" + (idx === activeImgIdx ? " is-active" : "");
-          thumbBtn.setAttribute("aria-label", `View image ${idx + 1} for ${charObj.name}`);
-          const tImg = document.createElement("img");
-          tImg.src = item.src;
-          tImg.alt = item.alt;
-          thumbBtn.appendChild(tImg);
-          thumbBtn.addEventListener("click", () => {
-            activeImgIdx = idx;
-            renderMiniGallery();
-          });
-          thumbsEl.appendChild(thumbBtn);
+    function renderSlides() {
+      sliderTrack.innerHTML = "";
+      slides.forEach((slide, i) => {
+        const card = document.createElement("div");
+        card.className = `slide-card${i === activeIndex ? " active-slide" : ""}`;
+        card.innerHTML = `
+          <img src="${slide.src}" alt="${slide.caption}" />
+          <div class="slide-caption">${slide.title}</div>
+        `;
+        card.addEventListener("click", () => {
+          activeIndex = i;
+          renderSlides();
+          openModal(slide);
         });
-      }
-    }
-
-    folderCards.forEach((card) => {
-      card.addEventListener("click", (event) => {
-        if (event.target.closest("a")) return;
-        const id = card.dataset.charId;
-        if (characterData[id]) {
-          activeCharId = id;
-          activeImgIdx = 0;
-          renderMiniGallery();
-        }
-      });
-    });
-
-    selectBtns.forEach((btn) => {
-      btn.addEventListener("click", (event) => {
-        event.stopPropagation();
-        const id = btn.dataset.selectChar;
-        if (characterData[id]) {
-          activeCharId = id;
-          activeImgIdx = 0;
-          renderMiniGallery();
-        }
-      });
-    });
-
-    if (prevCharBtn) {
-      prevCharBtn.addEventListener("click", () => {
-        const imgs = (characterData[activeCharId] || characterData.gus).images;
-        activeImgIdx = (activeImgIdx - 1 + imgs.length) % imgs.length;
-        renderMiniGallery();
-      });
-    }
-    if (nextCharBtn) {
-      nextCharBtn.addEventListener("click", () => {
-        const imgs = (characterData[activeCharId] || characterData.gus).images;
-        activeImgIdx = (activeImgIdx + 1) % imgs.length;
-        renderMiniGallery();
+        sliderTrack.appendChild(card);
       });
     }
 
-    renderMiniGallery();
-  }
+    const prevBtn = document.getElementById("prev-slide");
+    const nextBtn = document.getElementById("next-slide");
 
-  // 7. Commission inquiry form local validation
-  const form = document.getElementById("commission-form");
-  if (form) {
-    const statusEl = document.getElementById("form-status");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        activeIndex = (activeIndex - 1 + slides.length) % slides.length;
+        renderSlides();
+      });
+    }
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nameInput = document.getElementById("customer-name");
-      const emailInput = document.getElementById("customer-email");
-      const typeSelect = document.getElementById("commission-type");
-      const detailsInput = document.getElementById("request-details");
-      const termsBox = document.getElementById("terms-confirm");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        activeIndex = (activeIndex + 1) % slides.length;
+        renderSlides();
+      });
+    }
 
-      const nameVal = nameInput ? nameInput.value.trim() : "";
-      const emailVal = emailInput ? emailInput.value.trim() : "";
-      const typeVal = typeSelect ? typeSelect.value.trim() : "";
-      const detailsVal = detailsInput ? detailsInput.value.trim() : "";
-      const termsChecked = termsBox ? termsBox.checked : false;
-
-      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
-
-      if (nameVal.length < 2) {
-        statusEl.textContent = "Please enter your name (at least 2 characters).";
-        statusEl.className = "form-status error";
-        if (nameInput) nameInput.focus();
-        return;
-      }
-      if (!emailValid) {
-        statusEl.textContent = "Please enter a valid email address.";
-        statusEl.className = "form-status error";
-        if (emailInput) emailInput.focus();
-        return;
-      }
-      if (!typeVal) {
-        statusEl.textContent = "Please choose a commission type.";
-        statusEl.className = "form-status error";
-        if (typeSelect) typeSelect.focus();
-        return;
-      }
-      if (detailsVal.length < 10) {
-        statusEl.textContent = "Please include at least 10 characters in request details.";
-        statusEl.className = "form-status error";
-        if (detailsInput) detailsInput.focus();
-        return;
-      }
-      if (!termsChecked) {
-        statusEl.textContent = "Please confirm that you understand this is an inquiry.";
-        statusEl.className = "form-status error";
-        if (termsBox) termsBox.focus();
-        return;
-      }
-
-      statusEl.textContent = `Inquiry validated for ${nameVal} (${typeVal}). Note: this prototype does not send email or store submissions.`;
-      statusEl.className = "form-status success";
+    if (closeModalBtn) {
+      closeModalBtn.addEventListener("click", closeModal);
+    }
+    if (modal) {
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
     });
+
+    renderSlides();
   }
 });
