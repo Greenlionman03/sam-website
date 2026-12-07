@@ -320,8 +320,9 @@ document.addEventListener("DOMContentLoaded", () => {
           "His demeanor is cheerful, confident, carefree, and approachable, often wearing a wide toothy grin, narrowed eyes when amused or excited, and energetic, expressive poses."
         ],
         images: [
-          { src: "images/gus-placeholder.jpg", alt: "Gus main file image", caption: "GUS_01.jpg — Primary character file" },
-          { src: "images/to-be-added.jpg", alt: "Gus extra gallery slot", caption: "GUS_02.jpg — TO BE ADDED (swap with extra Gus art)" }
+          { src: "images/gus-01.jpg", alt: "Gus portrait/bust", caption: "GUS_01.jpg — Gus portrait/bust" },
+          { src: "images/gus-02.jpg", alt: "Gus outfit/reference sheet", caption: "GUS_02.jpg — Gus outfit/reference sheet" },
+          { src: "images/gus-03.jpg", alt: "Gus full-body side view", caption: "GUS_03.jpg — Gus full-body side view" }
         ]
       },
       diesel: {
@@ -329,7 +330,7 @@ document.addEventListener("DOMContentLoaded", () => {
         name: "Diesel",
         lore: [
           "Cold-Climate AU & Drone Differences: Disassembly Drones (DDs) are more 'monster'-like with digitigrade legs, fluffier hair, and thick bodies for cold weather; Worker Drones (WDs) keep plantigrade legs and blunter claws/teeth. Male DDs are taller with pronounced digitigrade legs, thicker builds, fluffier/thicker tails, sharper fangs, and less potent nanite acid; Female DDs are faster/aerodynamic with slimmer digitigrade legs, fur-tufted tails, long sharp fangs/claws, and highly corrosive nanite acid. Male WDs are slightly taller with brighter, less colorful HUDs; Female WDs have duller, more colorful HUDs.",
-          "Appearance & Beast Drone Traits: Offspring of Uzi and N who inherited the Absolute Solver—a worker/zombie drone/solver/DD hybrid with digitigrade legs, taller height (~5'11\"), muzzle, clawed fingers/toes, thick mane along head/back/tail base, fluffier hair, thicker build, fur-tufted tail, and sharper teeth. Looks more like N than Uzi with Uzi's emo swoop hair; wings can snag on solver flesh/fur if unmaintained. First Beast Drone—more animalistic mind and body—with higher oil consumption and constant near-overheating. Visor lenses sometimes glitch temporarily, so he uses his other 5 eyes mostly while preferring visor eyes.",
+          "Appearance & Beast Drone Traits: Offspring of Uzi and N who inherited the Absolute Solver—a worker/zombie drone/solver/DD hybrid with digitigrade legs, taller height (~5'11"), muzzle, clawed fingers/toes, thick mane along head/back/tail base, fluffier hair, thicker build, fur-tufted tail, and sharper teeth. Looks more like N than Uzi with Uzi's emo swoop hair; wings can snag on solver flesh/fur if unmaintained. First Beast Drone—more animalistic mind and body—with higher oil consumption and constant near-overheating. Visor lenses sometimes glitch temporarily, so he uses his other 5 eyes mostly while preferring visor eyes.",
           "Voice, Habits, Family & Friends: Voiced by Grizzy. Sleeps upside down like N at the start of Episode 2 (and like the Toothless test animation), locking his tail and foot claws onto metal bars when hanging upside down with friends. Loves cuddling (often dad N, or flopping onto Uzi when young). Mama's boy with Uzi over engineering; loves flying, animal rambling, drawing, and scavenging with N (wearing N's pilot hat or a beanie). Diurnal as a young pill baby before becoming nocturnal. Friends with Bug (Cas) and PK-7 (Kookie) ('yesn't' status with Bug). Trans nonbinary; modified legs to male digitigrade. Centipede eldritch form when uncomfortable, low on oil, or resting/cuddling. Likes metal, nightcore, and punk (Motionless in White, Starset, MSI, Let Down, Sabaton), and speaks with reduced grammar plus bat/dog sound effects when emotional."
         ],
         images: [
@@ -350,8 +351,10 @@ document.addEventListener("DOMContentLoaded", () => {
           "Punk/alt/gothic streetwear style: oversized dark graphic tee layered over a black-and-white striped long-sleeve, distressed/ripped fitted black jeans, layered necklaces/chains, spiked/studded bracelets and rings, and dangling spike earrings."
         ],
         images: [
-          { src: "images/tyler-placeholder.jpg", alt: "Tyler main file image", caption: "TYLER_01.jpg — Primary character file" },
-          { src: "images/to-be-added.jpg", alt: "Tyler extra gallery slot", caption: "TYLER_02.jpg — TO BE ADDED (swap with extra Tyler art)" }
+          { src: "images/tyler-01.jpg", alt: "Tyler bust/portrait", caption: "TYLER_01.jpg — Tyler bust/portrait" },
+          { src: "images/tyler-02.jpg", alt: "Tyler outfit & accessory reference sheet", caption: "TYLER_02.jpg — Tyler outfit & accessory reference sheet" },
+          { src: "images/tyler-03.jpg", alt: "Tyler full-body side view", caption: "TYLER_03.jpg — Tyler full-body side view" },
+          { src: "images/tyler-04.jpg", alt: "Tyler full-body side view, Shiny version", caption: "TYLER_04.jpg — Tyler full-body side view, Shiny version" }
         ]
       },
       danny: {
@@ -441,10 +444,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const folderCards = Array.from(document.querySelectorAll(".character-folder-card"));
     const selectBtns = Array.from(document.querySelectorAll("[data-select-char]"));
+    const miniGallerySection = document.getElementById("character-mini-gallery");
     const pathEl = charViewer.querySelector("[data-char-viewer-path]");
     const nameEl = charViewer.querySelector("[data-char-viewer-name]");
     const captionEl = charViewer.querySelector("[data-char-viewer-caption]");
     const loreEl = charViewer.querySelector("[data-char-viewer-lore]");
+    const skipLoreBtn = charViewer.querySelector("[data-skip-lore]");
     const stageImg = charViewer.querySelector("[data-char-stage-img]");
     const counterEl = charViewer.querySelector("[data-char-counter]");
     const thumbsEl = charViewer.querySelector("[data-char-thumbs]");
@@ -454,32 +459,80 @@ document.addEventListener("DOMContentLoaded", () => {
     let activeCharId = "gus";
     let activeImgIdx = 0;
     let loreRenderToken = 0;
+    let activeParagraphs = [];
+    let loreTimerId = null;
+
+    const inlineCursor = document.createElement("span");
+    inlineCursor.className = "terminal-cursor";
+    inlineCursor.setAttribute("aria-hidden", "true");
+    inlineCursor.textContent = "_";
+
+    function clearLoreTimer() {
+      if (loreTimerId !== null) {
+        window.clearTimeout(loreTimerId);
+        loreTimerId = null;
+      }
+    }
+
+    function placeCursorInParagraph(p) {
+      if (!p) return;
+      p.appendChild(inlineCursor);
+    }
+
+    function finishLoreImmediately(container, paragraphs) {
+      clearLoreTimer();
+      if (!container) return;
+      container.innerHTML = "";
+
+      paragraphs.forEach((text) => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        container.appendChild(p);
+      });
+
+      const lastP = container.lastElementChild;
+      if (lastP) {
+        placeCursorInParagraph(lastP);
+      }
+      if (skipLoreBtn) skipLoreBtn.disabled = true;
+    }
 
     function typeLoreLines(container, paragraphs, token) {
+      clearLoreTimer();
       if (!container) return;
       container.innerHTML = "";
       container.scrollTop = 0;
 
-      if (!paragraphs.length) return;
-
-      if (prefersReducedMotion) {
-        paragraphs.forEach((text) => {
-          const p = document.createElement("p");
-          p.textContent = text;
-          container.appendChild(p);
-        });
+      if (!paragraphs.length) {
+        if (skipLoreBtn) skipLoreBtn.disabled = true;
         return;
       }
+
+      if (prefersReducedMotion) {
+        finishLoreImmediately(container, paragraphs);
+        return;
+      }
+
+      if (skipLoreBtn) skipLoreBtn.disabled = false;
 
       let paraIdx = 0;
 
       function startParagraph() {
-        if (token !== loreRenderToken || paraIdx >= paragraphs.length) return;
+        if (token !== loreRenderToken) return;
+        if (paraIdx >= paragraphs.length) {
+          const lastP = container.lastElementChild;
+          if (lastP) placeCursorInParagraph(lastP);
+          if (skipLoreBtn) skipLoreBtn.disabled = true;
+          return;
+        }
 
         const fullText = paragraphs[paraIdx];
         paraIdx += 1;
 
         const p = document.createElement("p");
+        const textNode = document.createTextNode("");
+        p.appendChild(textNode);
+        p.appendChild(inlineCursor);
         container.appendChild(p);
 
         let charIdx = 0;
@@ -489,11 +542,12 @@ document.addEventListener("DOMContentLoaded", () => {
           if (token !== loreRenderToken) return;
 
           if (charIdx < fullText.length) {
-            p.textContent = fullText.slice(0, charIdx + 1);
+            textNode.data = fullText.slice(0, charIdx + 1);
+            placeCursorInParagraph(p);
             charIdx += 1;
-            window.setTimeout(stepChar, speed);
+            loreTimerId = window.setTimeout(stepChar, speed);
           } else {
-            window.setTimeout(startParagraph, 120);
+            loreTimerId = window.setTimeout(startParagraph, 120);
           }
         }
 
@@ -501,6 +555,22 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       startParagraph();
+    }
+
+    function scrollToMiniGallery() {
+      if (!miniGallerySection) return;
+      const headerEl = document.querySelector(".site-header");
+      const headerHeight =
+        headerEl && window.getComputedStyle(headerEl).position === "sticky"
+          ? headerEl.getBoundingClientRect().height
+          : 0;
+      const targetTop =
+        window.scrollY + miniGallerySection.getBoundingClientRect().top - headerHeight - 16;
+
+      window.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: prefersReducedMotion ? "auto" : "smooth"
+      });
     }
 
     function renderMiniGallery() {
@@ -512,13 +582,14 @@ document.addEventListener("DOMContentLoaded", () => {
       activeImgIdx = Math.min(Math.max(0, activeImgIdx), imgs.length - 1);
       const current = imgs[activeImgIdx];
 
+      activeParagraphs = Array.isArray(charObj.lore)
+        ? charObj.lore
+        : [String(charObj.lore || "")];
+
       if (pathEl) pathEl.textContent = charObj.path;
       if (nameEl) nameEl.textContent = charObj.name;
       if (loreEl) {
-        const paragraphs = Array.isArray(charObj.lore)
-          ? charObj.lore
-          : [String(charObj.lore || "")];
-        typeLoreLines(loreEl, paragraphs, currentToken);
+        typeLoreLines(loreEl, activeParagraphs, currentToken);
       }
       if (stageImg) {
         stageImg.src = current.src;
@@ -556,6 +627,13 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
+    if (skipLoreBtn) {
+      skipLoreBtn.addEventListener("click", () => {
+        loreRenderToken += 1;
+        finishLoreImmediately(loreEl, activeParagraphs);
+      });
+    }
+
     folderCards.forEach((card) => {
       card.addEventListener("click", (event) => {
         if (event.target.closest("a")) return;
@@ -564,6 +642,7 @@ document.addEventListener("DOMContentLoaded", () => {
           activeCharId = id;
           activeImgIdx = 0;
           renderMiniGallery();
+          scrollToMiniGallery();
         }
       });
     });
@@ -576,6 +655,7 @@ document.addEventListener("DOMContentLoaded", () => {
           activeCharId = id;
           activeImgIdx = 0;
           renderMiniGallery();
+          scrollToMiniGallery();
         }
       });
     });
