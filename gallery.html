@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAM_ARCHIVE // GALLERY</title>
+  <title>SAM'S ART ARCHIVE // GALLERY</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="terminal-window nav-window">
       <div class="terminal-header">
-        <span class="terminal-title">SYS://GALLERY_VIEWER</span>
+        <span class="terminal-title">SYS://GALLERY_SLIDER</span>
         <div class="header-controls">
           <button id="theme-toggle" class="term-btn" type="button">[MODE: DARK]</button>
         </div>
       </div>
       <nav class="nav-links" aria-label="Primary Navigation">
         <a href="index.html" class="nav-link">[01: INDEX]</a>
-        <a href="gallery.html" class="nav-link active">[02: GALLERY]</a>
-        <a href="index.html#characters" class="nav-link">[03: CHARACTERS]</a>
-        <a href="index.html#commissions" class="nav-link">[04: COMMISSIONS]</a>
+        <a href="characters.html" class="nav-link">[02: CHARACTERS (24)]</a>
+        <a href="gallery.html" class="nav-link active">[03: GALLERY]</a>
+        <a href="commissions.html" class="nav-link">[04: COMMISSIONS]</a>
       </nav>
     </div>
   </header>
@@ -27,26 +27,28 @@
   <main class="container">
     <section class="terminal-window">
       <div class="terminal-header">
-        <span class="terminal-title">IMG://SLIDER_DECK.EXE</span>
+        <span class="terminal-title">IMG://HORIZONTAL_SLIDER.EXE</span>
       </div>
       <div class="terminal-body">
         <p class="prompt-line">
           <span class="prompt-prefix">sam@gallery:~$</span>
-          <span>Select a slide to inspect full-size preview or cycle through plates.</span>
+          <span>Horizontal image slider active. Use arrows or click a plate for pop-up preview.</span>
         </p>
 
-        <div class="slider-wrapper">
-          <button id="prev-slide" class="term-btn" type="button">&lt;&lt; PREV</button>
-          <div id="slider-track" class="slider-track" role="region" aria-label="Artwork Slider">
-            <!-- Slides populated via script.js -->
-          </div>
-          <button id="next-slide" class="term-btn" type="button">NEXT &gt;&gt;</button>
+        <div class="slider-controls-bar">
+          <button id="prev-slide" class="term-btn" type="button">&lt;&lt; PREV PLATE</button>
+          <span id="slide-counter" class="slide-counter">PLATE 01 / 04</span>
+          <button id="next-slide" class="term-btn" type="button">NEXT PLATE &gt;&gt;</button>
+        </div>
+
+        <div id="slider-track" class="horizontal-slider-track" role="region" aria-label="Horizontal Artwork Slider">
+          <!-- Slides populated via script.js -->
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Modal Preview -->
+  <!-- Pop-Up Image Preview Modal -->
   <div id="image-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="terminal-window modal-window">
       <div class="terminal-header">
@@ -61,7 +63,7 @@
   </div>
 
   <footer class="site-footer">
-    <p>SAM_WEBSITE // GALLERY MODULE</p>
+    <p>SAM'S ART ARCHIVE // HORIZONTAL GALLERY MODULE</p>
   </footer>
 
   <script src="script.js"></script>
