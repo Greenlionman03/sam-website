@@ -1,25 +1,312 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Light / Dark mode toggle
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 1. Light / Dark theme toggle
   const themeToggle = document.querySelector(".theme-toggle");
   if (themeToggle) {
-    const savedLight = localStorage.getItem("samsArchiveLightMode") === "true";
+    const savedDark = localStorage.getItem("samsArchiveDarkTheme") === "true";
 
-    function applyLightMode(isLight) {
-      document.body.classList.toggle("light-theme", isLight);
-      themeToggle.setAttribute("aria-pressed", String(isLight));
-      themeToggle.textContent = isLight ? "[MODE: DARK]" : "[MODE: LIGHT]";
+    function applyDarkTheme(isDark) {
+      document.body.classList.toggle("dark-theme", isDark);
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.textContent = isDark ? "Switch to light theme" : "Switch to dark theme";
     }
 
-    applyLightMode(savedLight);
+    applyDarkTheme(savedDark);
 
     themeToggle.addEventListener("click", () => {
-      const nextLight = !document.body.classList.contains("light-theme");
-      localStorage.setItem("samsArchiveLightMode", String(nextLight));
-      applyLightMode(nextLight);
+      const nextDark = !document.body.classList.contains("dark-theme");
+      localStorage.setItem("samsArchiveDarkTheme", String(nextDark));
+      applyDarkTheme(nextDark);
     });
   }
 
-  // 2. Character filing cabinet & mini-galleries
+  // 2. Scroll-triggered typewriter animation for terminal cards
+  function runTerminalTyping(terminalEl) {
+    if (!terminalEl || terminalEl.dataset.typedStarted === "true") return;
+    terminalEl.dataset.typedStarted = "true";
+
+    const lines = Array.from(terminalEl.querySelectorAll('[data-type-line="true"]'));
+    const cursor = terminalEl.querySelector('[data-terminal-cursor="true"]');
+    const linkEl = terminalEl.querySelector(".terminal-link");
+    const openBtn = terminalEl.querySelector(".char-open-btn");
+
+    const entries = lines.map((el) => ({
+      el,
+      fullText: el.textContent.trim()
+    }));
+
+    if (prefersReducedMotion) {
+      entries.forEach(({ el, fullText }) => {
+        el.textContent = fullText;
+        el.style.visibility = "visible";
+      });
+      if (linkEl) linkEl.style.visibility = "visible";
+      if (openBtn) openBtn.style.visibility = "visible";
+      if (cursor) cursor.style.visibility = "visible";
+      return;
+    }
+
+    entries.forEach(({ el }) => {
+      el.textContent = "";
+      el.style.visibility = "visible";
+    });
+    if (linkEl) linkEl.style.visibility = "hidden";
+    if (openBtn) openBtn.style.visibility = "hidden";
+    if (cursor) cursor.style.visibility = "visible";
+
+    let lineIdx = 0;
+
+    function typeNextLine() {
+      if (lineIdx >= entries.length) {
+        if (linkEl) linkEl.style.visibility = "visible";
+        if (openBtn) openBtn.style.visibility = "visible";
+        return;
+      }
+
+      const { el, fullText } = entries[lineIdx];
+      lineIdx += 1;
+
+      if (cursor && cursor.parentNode) {
+        el.insertAdjacentElement("afterend", cursor);
+      }
+
+      let charIdx = 0;
+      const isHeading = el.hasAttribute("data-type-heading");
+      const speed = isHeading ? 28 : 16;
+
+      function stepChar() {
+        if (charIdx < fullText.length) {
+          el.textContent = fullText.slice(0, charIdx + 1);
+          charIdx += 1;
+          window.setTimeout(stepChar, speed);
+        } else {
+          window.setTimeout(typeNextLine, isHeading ? 160 : 110);
+        }
+      }
+
+      stepChar();
+    }
+
+    typeNextLine();
+  }
+
+  const scrollTerminals = Array.from(document.querySelectorAll('[data-type-terminal="true"]'));
+  const pendingTerminals = new Set(scrollTerminals);
+
+  function revealVisibleTerminals() {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    pendingTerminals.forEach((term) => {
+      const rect = term.getBoundingClientRect();
+      if (rect.top < vh * 0.92 && rect.bottom > 0) {
+        pendingTerminals.delete(term);
+        runTerminalTyping(term);
+      }
+    });
+  }
+
+  if (!prefersReducedMotion) {
+    scrollTerminals.forEach((term) => {
+      term.querySelectorAll('[data-type-line="true"]').forEach((line) => {
+        line.style.visibility = "hidden";
+      });
+      const linkEl = term.querySelector(".terminal-link");
+      const openBtn = term.querySelector(".char-open-btn");
+      if (linkEl) linkEl.style.visibility = "hidden";
+      if (openBtn) openBtn.style.visibility = "hidden";
+    });
+  }
+
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const target = entry.target;
+            pendingTerminals.delete(target);
+            observer.unobserve(target);
+            runTerminalTyping(target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    scrollTerminals.forEach((term) => observer.observe(term));
+  }
+
+  window.addEventListener("scroll", revealVisibleTerminals, { passive: true });
+  window.addEventListener("resize", revealVisibleTerminals, { passive: true });
+
+  // 3. Boot / Loading screen overlay
+  const loader = document.getElementById("boot-loader");
+  const linesContainer = document.getElementById("boot-terminal-lines");
+
+  function finishLoading() {
+    document.body.classList.remove("is-loading");
+    if (loader) {
+      loader.classList.add("is-done");
+      window.setTimeout(() => {
+        loader.setAttribute("hidden", "");
+      }, 600);
+    }
+    revealVisibleTerminals();
+  }
+
+  if (loader && linesContainer) {
+    const isSameSiteNavigation =
+      document.referrer &&
+      new URL(document.referrer).origin === window.location.origin;
+
+    if (isSameSiteNavigation || prefersReducedMotion) {
+      finishLoading();
+    } else {
+      document.body.classList.add("is-loading");
+      const lines = [
+        "> Loading database...",
+        "> Establishing connection...",
+        "> Connection established.",
+        "> Welcome, user.",
+        "",
+        "This website is a customizable archive for your characters, stories, artwork, lore, and other content."
+      ];
+      const cursor = document.createElement("span");
+      cursor.className = "boot-cursor";
+      cursor.setAttribute("aria-hidden", "true");
+      cursor.textContent = "_";
+      let lineIndex = 0;
+
+      function showNextLine() {
+        if (lineIndex >= lines.length) {
+          window.setTimeout(finishLoading, 650);
+          return;
+        }
+        const text = lines[lineIndex];
+        lineIndex += 1;
+
+        const p = document.createElement("p");
+        if (text === "") {
+          p.className = "boot-line";
+          p.innerHTML = "&nbsp;";
+          linesContainer.appendChild(p);
+          window.setTimeout(showNextLine, 180);
+          return;
+        }
+        const isSummaryLine = text.startsWith("This website is a customizable archive");
+        p.className = isSummaryLine ? "boot-line boot-line-highlight" : "boot-line";
+        if (cursor.parentNode) cursor.parentNode.removeChild(cursor);
+        linesContainer.appendChild(p);
+
+        let charIndex = 0;
+        const typeSpeed = isSummaryLine ? 18 : 26;
+
+        function typeChar() {
+          if (charIndex < text.length) {
+            p.textContent = text.slice(0, charIndex + 1);
+            charIndex += 1;
+            window.setTimeout(typeChar, typeSpeed);
+          } else {
+            p.appendChild(cursor);
+            window.setTimeout(showNextLine, isSummaryLine ? 450 : 260);
+          }
+        }
+        typeChar();
+      }
+      showNextLine();
+    }
+  } else {
+    revealVisibleTerminals();
+  }
+
+  // 4. Gallery carousel slider
+  const carousel = document.querySelector("[data-gallery-carousel]");
+  if (carousel) {
+    const track = carousel.querySelector("[data-gallery-track]");
+    const prevBtn = carousel.querySelector("[data-gallery-prev]");
+    const nextBtn = carousel.querySelector("[data-gallery-next]");
+    const statusEl = carousel.querySelector("[data-gallery-status]");
+    const cards = track ? Array.from(track.querySelectorAll(".art-card")) : [];
+    let currentIndex = 0;
+
+    function getVisibleCount() {
+      if (window.innerWidth <= 560) return 1;
+      if (window.innerWidth <= 850) return 2;
+      return 3;
+    }
+
+    function updateSlider() {
+      if (!track || cards.length === 0) return;
+      const visible = getVisibleCount();
+      const maxIndex = Math.max(0, cards.length - visible);
+      currentIndex = Math.min(Math.max(0, currentIndex), maxIndex);
+
+      const cardWidth = cards[0].getBoundingClientRect().width;
+      const gap = parseFloat(window.getComputedStyle(track).gap) || 16;
+      const offset = currentIndex * (cardWidth + gap);
+      track.style.transform = `translateX(-${offset}px)`;
+
+      if (prevBtn) prevBtn.disabled = currentIndex === 0;
+      if (nextBtn) nextBtn.disabled = currentIndex >= maxIndex;
+      if (statusEl) {
+        statusEl.textContent = `Showing ${currentIndex + 1}–${Math.min(cards.length, currentIndex + visible)} of ${cards.length}`;
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        currentIndex -= 1;
+        updateSlider();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        currentIndex += 1;
+        updateSlider();
+      });
+    }
+    window.addEventListener("resize", updateSlider, { passive: true });
+    updateSlider();
+  }
+
+  // 5. Artwork preview modal (terminal pop-up)
+  const modal = document.querySelector("[data-art-modal]");
+  if (modal) {
+    const modalImg = modal.querySelector("[data-art-modal-img]");
+    const modalTitle = modal.querySelector("[data-art-modal-title]");
+    const modalCaption = modal.querySelector("[data-art-modal-caption]");
+    const closeBtns = Array.from(modal.querySelectorAll("[data-art-modal-close]"));
+    let lastFocused = null;
+
+    function openModal(trigger) {
+      lastFocused = trigger;
+      if (modalImg) {
+        modalImg.src = trigger.dataset.previewSrc || "";
+        modalImg.alt = trigger.dataset.previewTitle || "Artwork preview";
+      }
+      if (modalTitle) modalTitle.textContent = trigger.dataset.previewTitle || "Artwork Preview";
+      if (modalCaption) modalCaption.textContent = trigger.dataset.previewCaption || "";
+      modal.removeAttribute("hidden");
+      const closeBtn = modal.querySelector(".art-modal-close");
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.setAttribute("hidden", "");
+      if (modalImg) modalImg.src = "";
+      if (lastFocused) lastFocused.focus();
+    }
+
+    document.querySelectorAll(".art-card-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => openModal(btn));
+    });
+    closeBtns.forEach((btn) => btn.addEventListener("click", closeModal));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hasAttribute("hidden")) closeModal();
+    });
+  }
+
+  // 6. Character filing cabinet & mini-galleries (24 slots)
   const charViewer = document.querySelector("[data-char-viewer]");
   if (charViewer) {
     const characterData = {
@@ -34,7 +321,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ],
         images: [
           { src: "images/gus-placeholder.jpg", alt: "Gus main file image", caption: "GUS_01.jpg — Primary character file" },
-          { src: "images/to-be-added.jpg", alt: "Gus extra gallery slot", caption: "GUS_02.jpg — TO BE ADDED" }
+          { src: "images/to-be-added.jpg", alt: "Gus extra gallery slot", caption: "GUS_02.jpg — TO BE ADDED (swap with extra Gus art)" }
         ]
       },
       diesel: {
@@ -46,8 +333,12 @@ document.addEventListener("DOMContentLoaded", () => {
           "Voice, Habits, Family & Friends: Voiced by Grizzy. Sleeps upside down like N at the start of Episode 2 (and like the Toothless test animation), locking his tail and foot claws onto metal bars when hanging upside down with friends. Loves cuddling (often dad N, or flopping onto Uzi when young). Mama's boy with Uzi over engineering; loves flying, animal rambling, drawing, and scavenging with N (wearing N's pilot hat or a beanie). Diurnal as a young pill baby before becoming nocturnal. Friends with Bug (Cas) and PK-7 (Kookie) ('yesn't' status with Bug). Trans nonbinary; modified legs to male digitigrade. Centipede eldritch form when uncomfortable, low on oil, or resting/cuddling. Likes metal, nightcore, and punk (Motionless in White, Starset, MSI, Let Down, Sabaton), and speaks with reduced grammar plus bat/dog sound effects when emotional."
         ],
         images: [
-          { src: "images/to-be-added.jpg", alt: "Diesel primary character file", caption: "DIESEL_01.jpg — Primary character file" },
-          { src: "images/to-be-added.jpg", alt: "Diesel extra gallery slot", caption: "DIESEL_02.jpg — TO BE ADDED" }
+          { src: "images/diesel-01.jpg", alt: "Diesel gallery image 1", caption: "DIESEL_01.jpg — Character file 01" },
+          { src: "images/diesel-02.jpg", alt: "Diesel gallery image 2", caption: "DIESEL_02.jpg — Character file 02" },
+          { src: "images/diesel-03.jpg", alt: "Diesel gallery image 3", caption: "DIESEL_03.jpg — Character file 03" },
+          { src: "images/diesel-04.jpg", alt: "Diesel gallery image 4", caption: "DIESEL_04.jpg — Character file 04" },
+          { src: "images/diesel-05.jpg", alt: "Diesel gallery image 5", caption: "DIESEL_05.jpg — Character file 05" },
+          { src: "images/diesel-06.jpg", alt: "Diesel gallery image 6", caption: "DIESEL_06.jpg — Character file 06" }
         ]
       },
       tyler: {
@@ -60,7 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ],
         images: [
           { src: "images/tyler-placeholder.jpg", alt: "Tyler main file image", caption: "TYLER_01.jpg — Primary character file" },
-          { src: "images/to-be-added.jpg", alt: "Tyler extra gallery slot", caption: "TYLER_02.jpg — TO BE ADDED" }
+          { src: "images/to-be-added.jpg", alt: "Tyler extra gallery slot", caption: "TYLER_02.jpg — TO BE ADDED (swap with extra Tyler art)" }
         ]
       },
       danny: {
@@ -71,8 +362,14 @@ document.addEventListener("DOMContentLoaded", () => {
           "Solid athletic build with pink paw pads, retractable ivory claws, and a striped tail with a dark tip. Wears a two-tone blue zip-up hoodie (teal hood/sleeves/pocket, navy torso), loose brown cargo pants with big pockets for STEM essentials, and bare feet."
         ],
         images: [
-          { src: "images/to-be-added.jpg", alt: "Danny Daniel primary character file", caption: "DANNY_DANIEL_01.jpg — Primary character file" },
-          { src: "images/to-be-added.jpg", alt: "Danny Daniel extra gallery slot", caption: "DANNY_DANIEL_02.jpg — TO BE ADDED" }
+          { src: "images/danny-daniel-01.jpg", alt: "Danny Daniel gallery image 1", caption: "DANNY_DANIEL_01.jpg — Character file 01" },
+          { src: "images/danny-daniel-02.jpg", alt: "Danny Daniel gallery image 2", caption: "DANNY_DANIEL_02.jpg — Character file 02" },
+          { src: "images/danny-daniel-03.jpg", alt: "Danny Daniel gallery image 3", caption: "DANNY_DANIEL_03.jpg — Character file 03" },
+          { src: "images/danny-daniel-04.jpg", alt: "Danny Daniel gallery image 4", caption: "DANNY_DANIEL_04.jpg — Character file 04" },
+          { src: "images/danny-daniel-05.jpg", alt: "Danny Daniel gallery image 5", caption: "DANNY_DANIEL_05.jpg — Character file 05" },
+          { src: "images/danny-daniel-06.jpg", alt: "Danny Daniel gallery image 6", caption: "DANNY_DANIEL_06.jpg — Character file 06" },
+          { src: "images/danny-daniel-07.jpg", alt: "Danny Daniel gallery image 7", caption: "DANNY_DANIEL_07.jpg — Character file 07" },
+          { src: "images/danny-daniel-08.jpg", alt: "Danny Daniel gallery image 8", caption: "DANNY_DANIEL_08.jpg — Character file 08" }
         ]
       },
       acai: {
@@ -84,7 +381,14 @@ document.addEventListener("DOMContentLoaded", () => {
           "Family: Wife is Patsy, and daughter is Rosemary."
         ],
         images: [
-          { src: "images/to-be-added.jpg", alt: "A.C.A.I. primary character file", caption: "ACAI_01.jpg — Primary character file" }
+          { src: "images/acai-01.jpg", alt: "A.C.A.I. gallery image 1", caption: "ACAI_01.jpg — Character file 01" },
+          { src: "images/acai-02.jpg", alt: "A.C.A.I. gallery image 2", caption: "ACAI_02.jpg — Character file 02" },
+          { src: "images/acai-03.jpg", alt: "A.C.A.I. gallery image 3", caption: "ACAI_03.jpg — Character file 03" },
+          { src: "images/acai-04.jpg", alt: "A.C.A.I. gallery image 4", caption: "ACAI_04.jpg — Character file 04" },
+          { src: "images/acai-05.jpg", alt: "A.C.A.I. gallery image 5", caption: "ACAI_05.jpg — Character file 05" },
+          { src: "images/acai-06.jpg", alt: "A.C.A.I. gallery image 6", caption: "ACAI_06.jpg — Character file 06" },
+          { src: "images/acai-07.jpg", alt: "A.C.A.I. gallery image 7", caption: "ACAI_07.jpg — Character file 07" },
+          { src: "images/acai-08.jpg", alt: "A.C.A.I. gallery image 8", caption: "ACAI_08.jpg — Character file 08" }
         ]
       },
       riku: {
@@ -95,7 +399,14 @@ document.addEventListener("DOMContentLoaded", () => {
           "Features shoulder and wing scars and a distinctive tail fin."
         ],
         images: [
-          { src: "images/to-be-added.jpg", alt: "Riku Vartez primary character file", caption: "RIKU_VARTEZ_01.jpg — Primary character file" }
+          { src: "images/riku-vartez-01.jpg", alt: "Riku Vartez gallery image 1", caption: "RIKU_VARTEZ_01.jpg — Character file 01" },
+          { src: "images/riku-vartez-02.jpg", alt: "Riku Vartez gallery image 2", caption: "RIKU_VARTEZ_02.jpg — Character file 02" },
+          { src: "images/riku-vartez-03.jpg", alt: "Riku Vartez gallery image 3", caption: "RIKU_VARTEZ_03.jpg — Character file 03" },
+          { src: "images/riku-vartez-04.jpg", alt: "Riku Vartez gallery image 4", caption: "RIKU_VARTEZ_04.jpg — Character file 04" },
+          { src: "images/riku-vartez-05.jpg", alt: "Riku Vartez gallery image 5", caption: "RIKU_VARTEZ_05.jpg — Character file 05" },
+          { src: "images/riku-vartez-06.jpg", alt: "Riku Vartez gallery image 6", caption: "RIKU_VARTEZ_06.jpg — Character file 06" },
+          { src: "images/riku-vartez-07.jpg", alt: "Riku Vartez gallery image 7", caption: "RIKU_VARTEZ_07.jpg — Character file 07" },
+          { src: "images/riku-vartez-08.jpg", alt: "Riku Vartez gallery image 8", caption: "RIKU_VARTEZ_08.jpg — Character file 08" }
         ]
       },
       rosemary: {
@@ -106,7 +417,8 @@ document.addEventListener("DOMContentLoaded", () => {
           "Daughter of A.C.A.I. (A-Kai) and Patsy."
         ],
         images: [
-          { src: "images/to-be-added.jpg", alt: "Rosemary primary character file", caption: "ROSEMARY_01.jpg — Primary character file" }
+          { src: "images/rosemary-01.jpg", alt: "Rosemary gallery image 1", caption: "ROSEMARY_01.jpg — Character file 01" },
+          { src: "images/rosemary-02.jpg", alt: "Rosemary gallery image 2", caption: "ROSEMARY_02.jpg — Character file 02" }
         ]
       }
     };
@@ -116,8 +428,14 @@ document.addEventListener("DOMContentLoaded", () => {
       characterData[`char_${num}`] = {
         path: `CHAR_${num} // TO_BE_ADDED.dir`,
         name: "TO BE ADDED",
-        lore: [`Character slot ${num} — TO BE ADDED.`],
-        images: [{ src: "images/to-be-added.jpg", alt: `Slot ${num}`, caption: `CHAR_${num}_01.jpg — TO BE ADDED` }]
+        lore: [`Character slot ${num} — add character name, lore, and images here.`],
+        images: [
+          {
+            src: "images/to-be-added.jpg",
+            alt: `TO BE ADDED character slot ${num}`,
+            caption: `CHAR_${num}_01.jpg — TO BE ADDED`
+          }
+        ]
       };
     }
 
@@ -143,10 +461,6 @@ document.addEventListener("DOMContentLoaded", () => {
       container.scrollTop = 0;
 
       if (!paragraphs.length) return;
-
-      const prefersReducedMotion =
-        window.matchMedia &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       if (prefersReducedMotion) {
         paragraphs.forEach((text) => {
@@ -282,5 +596,62 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     renderMiniGallery();
+  }
+
+  // 7. Commission inquiry form local validation
+  const form = document.getElementById("commission-form");
+  if (form) {
+    const statusEl = document.getElementById("form-status");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("customer-name");
+      const emailInput = document.getElementById("customer-email");
+      const typeSelect = document.getElementById("commission-type");
+      const detailsInput = document.getElementById("request-details");
+      const termsBox = document.getElementById("terms-confirm");
+
+      const nameVal = nameInput ? nameInput.value.trim() : "";
+      const emailVal = emailInput ? emailInput.value.trim() : "";
+      const typeVal = typeSelect ? typeSelect.value.trim() : "";
+      const detailsVal = detailsInput ? detailsInput.value.trim() : "";
+      const termsChecked = termsBox ? termsBox.checked : false;
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+      if (nameVal.length < 2) {
+        statusEl.textContent = "Please enter your name (at least 2 characters).";
+        statusEl.className = "form-status error";
+        if (nameInput) nameInput.focus();
+        return;
+      }
+      if (!emailValid) {
+        statusEl.textContent = "Please enter a valid email address.";
+        statusEl.className = "form-status error";
+        if (emailInput) emailInput.focus();
+        return;
+      }
+      if (!typeVal) {
+        statusEl.textContent = "Please choose a commission type.";
+        statusEl.className = "form-status error";
+        if (typeSelect) typeSelect.focus();
+        return;
+      }
+      if (detailsVal.length < 10) {
+        statusEl.textContent = "Please include at least 10 characters in request details.";
+        statusEl.className = "form-status error";
+        if (detailsInput) detailsInput.focus();
+        return;
+      }
+      if (!termsChecked) {
+        statusEl.textContent = "Please confirm that you understand this is an inquiry.";
+        statusEl.className = "form-status error";
+        if (termsBox) termsBox.focus();
+        return;
+      }
+
+      statusEl.textContent = `Inquiry validated for ${nameVal} (${typeVal}). Note: this prototype does not send email or store submissions.`;
+      statusEl.className = "form-status success";
+    });
   }
 });
