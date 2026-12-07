@@ -1,109 +1,88 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAM'S ART ARCHIVE // INDEX</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal art, character, and commission website by Sam.">
+  <title>Sam's Art Archive | Home</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Boot Screen -->
-  <div id="boot-screen" class="boot-screen">
-    <div class="terminal-window boot-window">
-      <div class="terminal-header">
-        <span class="terminal-title">BOOT://SAM_ARCHIVE_OS</span>
-        <button id="skip-boot" class="term-btn" type="button">[SKIP]</button>
-      </div>
-      <div id="boot-log" class="terminal-body"></div>
-    </div>
-  </div>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Shared Terminal Header -->
   <header class="site-header">
-    <div class="terminal-window nav-window">
-      <div class="terminal-header">
-        <span class="terminal-title">SYS://SAM_ART_ARCHIVE</span>
-        <div class="header-controls">
-          <button id="theme-toggle" class="term-btn" type="button">[MODE: DARK]</button>
-        </div>
+    <div class="header-top-row">
+      <div class="sys-bar">
+        <span class="sys-path">SYS://SAM_ART_ARCHIVE</span>
+        <button class="theme-toggle" type="button" aria-pressed="false">[MODE: LIGHT]</button>
       </div>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html" class="nav-link active">[01: INDEX]</a>
-        <a href="characters.html" class="nav-link">[02: CHARACTERS (24)]</a>
-        <a href="gallery.html" class="nav-link">[03: GALLERY]</a>
-        <a href="commissions.html" class="nav-link">[04: COMMISSIONS]</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a aria-current="page" href="index.html">[01: INDEX]</a></li>
+          <li><a href="characters.html">[02: CHARACTERS (24)]</a></li>
+          <li><a href="gallery.html">[03: GALLERY]</a></li>
+          <li><a href="commissions.html">[04: COMMISSIONS]</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Hero Terminal Window -->
-    <section class="terminal-window hero-window">
-      <div class="terminal-header">
-        <span class="terminal-title">TERM://ARCHIVE_OVERVIEW.EXE</span>
+  <main id="main">
+    <div class="master-terminal panel" role="region" aria-label="Archive overview terminal">
+      <div class="master-terminal-bar">
+        <span class="master-terminal-dot" aria-hidden="true">●</span>
+        <span class="master-terminal-title">TERM://ARCHIVE_OVERVIEW.EXE</span>
+        <span class="master-terminal-meta">PTY // 01</span>
       </div>
-      <div class="terminal-body">
-        <p class="prompt-line">
-          <span class="prompt-prefix">sam@archive:~$</span>
-          <span id="hero-typed" class="typed-text" data-text="Sam's Art Archive — Original characters, lore records, horizontal gallery plates, and commission inquiries."></span>
-          <span class="cursor" aria-hidden="true">_</span>
+
+      <div class="master-terminal-body">
+        <p class="prompt-line">sam@archive:~$ _</p>
+        <p class="lead">
+          Explore 24 character slots, scroll through the horizontal gallery slider with pop-up previews, and submit a commission inquiry.
         </p>
-        <p class="sub-note">
-          Explore <a href="characters.html">24 character filing slots</a>, browse the <a href="gallery.html">horizontal gallery slider</a> with pop-up previews, or submit a <a href="commissions.html">commission inquiry</a>.
-        </p>
-      </div>
-    </section>
 
-    <!-- Overlapping Character & Lore Windows -->
-    <section class="section-block">
-      <h2 class="section-heading">&gt; FEATURED_LORE_STACK</h2>
-      <div class="nested-stack">
-        <article class="terminal-window char-window char-primary">
-          <div class="terminal-header">
-            <span class="terminal-title">LORE://PRIMARY_DOSSIER.TXT</span>
-          </div>
-          <div class="terminal-body">
-            <h3 class="char-name">SLOT_01 // ARCHIVE_KEEPER</h3>
-            <p class="scroll-type" data-text="Catalogs recovered illustrations, field notes, and character records across all 24 archive slots."></p>
-          </div>
-        </article>
+        <section class="content-section" aria-labelledby="lore-stack-heading">
+          <h2 id="lore-stack-heading" class="section-marker">&gt; FEATURED LORE STACK</h2>
 
-        <article class="terminal-window char-window char-secondary">
-          <div class="terminal-header">
-            <span class="terminal-title">LORE://SECONDARY_DISPATCH.TXT</span>
+          <div class="stack-card">
+            <p class="slot-label">LORE // ARCHIVE_KERNEL.TXT</p>
+            <p class="slot-sub">SLOT 01 // ARCHIVE KERNEL</p>
+            <p>
+              Personal archive for original characters, artwork, stories, and lore notes. Built with a retro terminal aesthetic and interactive character folders.
+            </p>
+            <a class="terminal-link" href="characters.html">&gt; Open character registry →</a>
           </div>
-          <div class="terminal-body">
-            <h3 class="char-name">SLOT_02 // SIGNAL_RUNNER</h3>
-            <p class="scroll-type" data-text="Bridges story chapters, gallery plates, and commission logs across the archive network."></p>
-          </div>
-        </article>
-      </div>
-    </section>
 
-    <!-- Quick Module Links -->
-    <section class="section-block">
-      <h2 class="section-heading">&gt; ARCHIVE_MODULES</h2>
-      <div class="meta-grid">
-        <div class="meta-card">
-          <span class="meta-label">CHARACTER ROSTER</span>
-          <span class="meta-value"><a href="characters.html">24 FILING SLOTS &gt;&gt;</a></span>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">VISUAL ARCHIVE</span>
-          <span class="meta-value"><a href="gallery.html">HORIZONTAL SLIDER &gt;&gt;</a></span>
-        </div>
-        <div class="meta-card">
-          <span class="meta-label">ART REQUESTS</span>
-          <span class="meta-value"><a href="commissions.html">INQUIRY FORM &gt;&gt;</a></span>
-        </div>
+          <div class="stack-card">
+            <p class="slot-label">LORE // SECONDARY_DISPATCH.TXT</p>
+            <p class="slot-sub">SLOT 02 // SIGNAL LOG</p>
+            <p>
+              Browse character mini-galleries with typewriter-animated, scrollable lore panels or inspect artwork in the gallery viewer.
+            </p>
+            <a class="terminal-link" href="gallery.html">&gt; Open art gallery →</a>
+          </div>
+        </section>
+
+        <section class="content-section" aria-labelledby="modules-heading">
+          <h2 id="modules-heading" class="section-marker">&gt; ARCHIVE MODULES</h2>
+          <ul class="module-list">
+            <li><a href="characters.html">CHARACTER ROSTER [24]</a></li>
+            <li><a href="gallery.html">VISUAL ARCHIVE</a></li>
+            <li><a href="commissions.html">ART REQUESTS</a></li>
+          </ul>
+        </section>
       </div>
-    </section>
+
+      <div class="master-terminal-footer">
+        SAM'S ART ARCHIVE // MULTI PAGE TERMINAL BUILD
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <p>SAM'S ART ARCHIVE // MULTI-PAGE TERMINAL BUILD</p>
+    <p>Sam's Art Archive</p>
+    <p><a href="index.html">Home</a> · <a href="characters.html">Characters</a> · <a href="gallery.html">Art Gallery</a> · <a href="commissions.html">Commissions</a></p>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>
