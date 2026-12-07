@@ -1,189 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAM_ARCHIVE // ART_GALLERY</title>
+  <title>SAM_ARCHIVE // GALLERY</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="dark-mode">
-  <header class="top-bar">
-    <div class="brand">
-      <span class="status-dot"></span>
-      <span>USER: SAM // ART_GALLERY</span>
+<body>
+  <header class="site-header">
+    <div class="terminal-window nav-window">
+      <div class="terminal-header">
+        <span class="terminal-title">SYS://GALLERY_VIEWER</span>
+        <div class="header-controls">
+          <button id="theme-toggle" class="term-btn" type="button">[MODE: DARK]</button>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">[01: INDEX]</a>
+        <a href="gallery.html" class="nav-link active">[02: GALLERY]</a>
+        <a href="index.html#characters" class="nav-link">[03: CHARACTERS]</a>
+        <a href="index.html#commissions" class="nav-link">[04: COMMISSIONS]</a>
+      </nav>
     </div>
-    <nav class="nav-links">
-      <a href="index.html">[01_CHARACTERS]</a>
-      <a href="gallery.html" class="active">[02_ART_GALLERY]</a>
-      <a href="index.html#commissions">[03_COMMISSIONS]</a>
-      <button id="theme-toggle" class="terminal-btn" type="button">MODE: DARK</button>
-    </nav>
   </header>
 
   <main class="container">
     <section class="terminal-window">
-      <div class="window-header">
-        <span class="window-title">ARCHIVE // ILLUSTRATION_LOG (17 FILES + PENDING SLOTS)</span>
-        <div class="window-controls">
-          <span>_</span><span>□</span><span>×</span>
-        </div>
+      <div class="terminal-header">
+        <span class="terminal-title">IMG://SLIDER_DECK.EXE</span>
       </div>
-      <div class="window-body">
-        <p class="section-hint">&gt; CLICK ANY IMAGE TO VIEW FULL RESOLUTION:<span class="cursor">_</span></p>
+      <div class="terminal-body">
+        <p class="prompt-line">
+          <span class="prompt-prefix">sam@gallery:~$</span>
+          <span>Select a slide to inspect full-size preview or cycle through plates.</span>
+        </p>
 
-        <div class="gallery-grid">
-          <!-- Uploaded Gallery Batch 1 (01 - 10) -->
-          <div class="gallery-item" data-caption="Munchy, Munchy! — Sketch">
-            <img src="images/gallery-01.jpg" alt="Munchy, Munchy! Sketch" />
-            <span>IMG_01 // MUNCHY_SKETCH</span>
+        <div class="slider-wrapper">
+          <button id="prev-slide" class="term-btn" type="button">&lt;&lt; PREV</button>
+          <div id="slider-track" class="slider-track" role="region" aria-label="Artwork Slider">
+            <!-- Slides populated via script.js -->
           </div>
-
-          <div class="gallery-item" data-caption="Josh — Dragon Sketch">
-            <img src="images/gallery-02.jpg" alt="Josh Dragon Sketch" />
-            <span>IMG_02 // JOSH_SKETCH</span>
-          </div>
-
-          <div class="gallery-item" data-caption="Josh — Colored Dragon Reference">
-            <img src="images/gallery-03.jpg" alt="Josh Colored Reference" />
-            <span>IMG_03 // JOSH_COLOR</span>
-          </div>
-
-          <div class="gallery-item" data-caption="Creature Turnaround Reference Sheet">
-            <img src="images/gallery-04.jpg" alt="Creature Turnaround Reference" />
-            <span>IMG_04 // TURNAROUND_REF</span>
-          </div>
-
-          <div class="gallery-item" data-caption="Beemim — Sketch & Color Reference">
-            <img src="images/gallery-05.jpg" alt="Beemim Sketch and Reference" />
-            <span>IMG_05 // BEEMIM_WIP</span>
-          </div>
-
-          <div class="gallery-item" data-caption="MEOWDY — Cowboy Cat Sketch">
-            <img src="images/gallery-06.jpg" alt="Meowdy Cowboy Cat Sketch" />
-            <span>IMG_06 // MEOWDY</span>
-          </div>
-
-          <div class="gallery-item" data-caption="Canine Linework Portrait">
-            <img src="images/gallery-07.jpg" alt="Canine Linework Portrait" />
-            <span>IMG_07 // WOLF_STUDY</span>
-          </div>
-
-          <div class="gallery-item" data-caption="B A A H — Sheep Sketch">
-            <img src="images/gallery-08.jpg" alt="BAAH Sheep Sketch" />
-            <span>IMG_08 // BAAH_SKETCH</span>
-          </div>
-
-          <div class="gallery-item" data-caption="Burger Sweater Dragon">
-            <img src="images/gallery-09.jpg" alt="Burger Sweater Dragon" />
-            <span>IMG_09 // BURGER_DRAGON</span>
-          </div>
-
-          <div class="gallery-item" data-caption="Olive the Mutt — Therapy Dog Reference">
-            <img src="images/gallery-10.jpg" alt="Olive the Mutt Reference" />
-            <span>IMG_10 // OLIVE_REF</span>
-          </div>
-
-          <!-- Uploaded Gallery Batch 2 (11 - 17) -->
-          <div class="gallery-item" data-caption="Purple Dragon Bust & Sketch">
-            <img src="images/gallery-11.jpg" alt="Purple Dragon Bust and Sketch" />
-            <span>IMG_11 // DRAGON_STUDY</span>
-          </div>
-
-          <div class="gallery-item" data-caption="Happy 22nd Birthday Max!">
-            <img src="images/gallery-12.jpg" alt="Happy Birthday Max Illustration" />
-            <span>IMG_12 // BDAY22MAX</span>
-          </div>
-
-          <div class="gallery-item" data-caption="FurJay — Skull Canine Bust">
-            <img src="images/gallery-13.jpg" alt="FurJay Skull Canine Bust" />
-            <span>IMG_13 // FURJAY</span>
-          </div>
-
-          <div class="gallery-item" data-caption="Darkscream, Lionstripe & Tigereye">
-            <img src="images/gallery-14.jpg" alt="Three Cats Illustration" />
-            <span>IMG_14 // JENNA2_CATS</span>
-          </div>
-
-          <div class="gallery-item" data-caption="Mass Attack Scene">
-            <img src="images/gallery-15.jpg" alt="Mass Attack Scene" />
-            <span>IMG_15 // MASS_ATTACK</span>
-          </div>
-
-          <div class="gallery-item" data-caption="Spidey2 — Bat Ponies">
-            <img src="images/gallery-16.jpg" alt="Bat Ponies Illustration" />
-            <span>IMG_16 // SPIDEY2</span>
-          </div>
-
-          <div class="gallery-item" data-caption="MintyThePanda — Happy First ArtFight!">
-            <img src="images/gallery-17.jpg" alt="MintyThePanda ArtFight Bust" />
-            <span>IMG_17 // MINTYTHEPANDA</span>
-          </div>
-
-          <!-- Remaining Archive Placeholders (Kept as TO BE ADDED) -->
-          <div class="gallery-item placeholder-card">
-            <div class="placeholder-box">
-              <span>[ TO BE ADDED ]</span>
-            </div>
-            <span>IMG_18 // PENDING</span>
-          </div>
-
-          <div class="gallery-item placeholder-card">
-            <div class="placeholder-box">
-              <span>[ TO BE ADDED ]</span>
-            </div>
-            <span>IMG_19 // PENDING</span>
-          </div>
-
-          <div class="gallery-item placeholder-card">
-            <div class="placeholder-box">
-              <span>[ TO BE ADDED ]</span>
-            </div>
-            <span>IMG_20 // PENDING</span>
-          </div>
+          <button id="next-slide" class="term-btn" type="button">NEXT &gt;&gt;</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Fullscreen Lightbox Preview -->
-  <div id="lightbox" class="modal hidden">
-    <div class="lightbox-inner">
-      <button id="close-lightbox" class="terminal-btn" type="button">[X] EXIT PREVIEW</button>
-      <img id="lightbox-img" src="" alt="Full Preview" />
-      <p id="lightbox-caption"></p>
+  <!-- Modal Preview -->
+  <div id="image-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="terminal-window modal-window">
+      <div class="terminal-header">
+        <span id="modal-title" class="terminal-title">PREVIEW://PLATE</span>
+        <button id="close-modal" class="term-btn" type="button">[CLOSE X]</button>
+      </div>
+      <div class="terminal-body modal-body">
+        <img id="modal-img" src="" alt="" class="modal-image" />
+        <p id="modal-caption" class="modal-caption"></p>
+      </div>
     </div>
   </div>
 
-  <script>
-    const themeToggle = document.getElementById("theme-toggle");
-    themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("light-mode");
-      const isLight = document.body.classList.contains("light-mode");
-      themeToggle.textContent = isLight ? "MODE: LIGHT" : "MODE: DARK";
-    });
+  <footer class="site-footer">
+    <p>SAM_WEBSITE // GALLERY MODULE</p>
+  </footer>
 
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const lightboxCaption = document.getElementById("lightbox-caption");
-    const closeLightbox = document.getElementById("close-lightbox");
-
-    document.querySelectorAll(".gallery-item:not(.placeholder-card)").forEach(item => {
-      item.addEventListener("click", () => {
-        const img = item.querySelector("img");
-        const caption = item.getAttribute("data-caption") || img.alt;
-        lightboxImg.src = img.src;
-        lightboxCaption.textContent = caption;
-        lightbox.classList.remove("hidden");
-      });
-    });
-
-    closeLightbox.addEventListener("click", () => {
-      lightbox.classList.add("hidden");
-    });
-
-    window.addEventListener("click", (e) => {
-      if (e.target === lightbox) lightbox.classList.add("hidden");
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
