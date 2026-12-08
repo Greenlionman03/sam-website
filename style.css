@@ -564,3 +564,22 @@ tbody th{background:#121318;color:var(--yellow)}
   .gallery-track,.art-media img,.terminal-cursor,.boot-cursor,.boot-loader{transition:none;animation:none}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Final project refinements: consistent page cards, readable content, and mobile spacing */
+.feature-grid,.resource-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.info-card{padding:1.25rem}
+.info-card h3{margin:.1rem 0 .55rem;color:var(--purple-dark)}
+.info-card p{margin:.35rem 0 .8rem}
+.detail-list{padding-left:1.35rem}
+.detail-list li{margin:.65rem 0}
+.resource-list a{font-weight:800}
+.form-help{margin-top:1rem;padding:.85rem 1rem;border-left:4px solid var(--yellow);background:#17151d;color:#e8e1ef}
+.site-footer{line-height:1.8}
+.site-footer a:hover{color:#fff}
+.nav-list a{border-radius:.25rem}
+.nav-list a:hover{background:rgba(104,65,139,.12)}
+main{width:100%}
+img{max-width:100%}
+@media(max-width:850px){.feature-grid,.resource-list{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.feature-grid,.resource-list{grid-template-columns:1fr}}
