@@ -169,7 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "> Connection established.",
         "> Welcome, user.",
         "",
-        "This website is a customizable archive for your characters, stories, artwork, lore, and other content."
+        "This website is an archive for my characters, stories, artwork, lore, and other content. Enjoy your stay."
       ];
       const cursor = document.createElement("span");
       cursor.className = "boot-cursor";
@@ -380,6 +380,7 @@ document.addEventListener("DOMContentLoaded", () => {
         name: "A.C.A.I. (A-Kai)",
         lore: [
           "Animatronic-like hybrid created by Caine with a glitchy scale tail and big paws.",
+          "He is originally an original character made for the indie show The Amazing Digital Circus but then turned into something much larger.",
           "Mute character who communicates through emoticons and ASL.",
           "Family: Wife is Patsy, and daughter is Rosemary."
         ],
@@ -678,7 +679,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderMiniGallery();
   }
 
-  // 7. Commission inquiry form local validation
+  // 7. Commission inquiry form validation and FormSubmit processing
   const form = document.getElementById("commission-form");
   if (form) {
     const statusEl = document.getElementById("form-status");
@@ -696,42 +697,29 @@ document.addEventListener("DOMContentLoaded", () => {
       const typeVal = typeSelect ? typeSelect.value.trim() : "";
       const detailsVal = detailsInput ? detailsInput.value.trim() : "";
       const termsChecked = termsBox ? termsBox.checked : false;
-
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
 
-      if (nameVal.length < 2) {
-        statusEl.textContent = "Please enter your name (at least 2 characters).";
+      const fail = (message, field) => {
+        statusEl.textContent = message;
         statusEl.className = "form-status error";
-        if (nameInput) nameInput.focus();
-        return;
-      }
-      if (!emailValid) {
-        statusEl.textContent = "Please enter a valid email address.";
+        if (field) field.focus();
+      };
+
+      if (nameVal.length < 2) return fail("Please enter your name (at least 2 characters).", nameInput);
+      if (!emailValid) return fail("Please enter a valid email address.", emailInput);
+      if (!typeVal) return fail("Please choose a commission type.", typeSelect);
+      if (detailsVal.length < 10) return fail("Please include at least 10 characters in request details.", detailsInput);
+      if (!termsChecked) return fail("Please confirm that you understand this is an inquiry.", termsBox);
+
+      if (form.action.includes("your-email@example.com")) {
+        statusEl.textContent = "Your form is validated, but it is not connected yet. ";
         statusEl.className = "form-status error";
-        if (emailInput) emailInput.focus();
-        return;
-      }
-      if (!typeVal) {
-        statusEl.textContent = "Please choose a commission type.";
-        statusEl.className = "form-status error";
-        if (typeSelect) typeSelect.focus();
-        return;
-      }
-      if (detailsVal.length < 10) {
-        statusEl.textContent = "Please include at least 10 characters in request details.";
-        statusEl.className = "form-status error";
-        if (detailsInput) detailsInput.focus();
-        return;
-      }
-      if (!termsChecked) {
-        statusEl.textContent = "Please confirm that you understand this is an inquiry.";
-        statusEl.className = "form-status error";
-        if (termsBox) termsBox.focus();
         return;
       }
 
-      statusEl.textContent = `Inquiry validated for ${nameVal} (${typeVal}). Note: this prototype does not send email or store submissions.`;
+      statusEl.textContent = "Your inquiry is being submitted securely through FormSubmit…";
       statusEl.className = "form-status success";
+      form.submit();
     });
   }
 });
