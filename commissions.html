@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="digital art, original characters, character design, art gallery, commissions, Sam art archive">
   <meta name="description" content="Commission information and inquiry form for Sam's Art Archive.">
   <title>Commissions | Sam's Art Archive</title>
   <link rel="stylesheet" href="style.css">
@@ -15,9 +16,12 @@
     <nav aria-label="Main navigation">
       <ul class="nav-list">
         <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="gallery.html">Art Gallery</a></li>
         <li><a href="characters.html">Characters</a></li>
         <li><a aria-current="page" href="commissions.html">Commissions</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
     </nav>
     <button class="theme-toggle" type="button" aria-pressed="false">Switch to dark theme</button>
@@ -83,7 +87,7 @@
           <div class="section-heading">
             <p class="eyebrow">// INQUIRY FORM //</p>
             <h2 id="form-heading">Send a commission inquiry</h2>
-            <p>All fields marked required must be completed. This prototype validates the form locally; it does not send email or store submissions.</p>
+            <p>All fields marked required must be completed. The form checks each required field and can email the completed inquiry after you connect FormSubmit using your own email address.</p>
           </div>
 
           <article class="panel terminal form-terminal">
@@ -92,7 +96,10 @@
               <span class="terminal-title">INQUIRY_SUBMIT.exe</span>
             </div>
             <div class="terminal-screen">
-              <form id="commission-form" class="form-panel" novalidate>
+              <form id="commission-form" class="form-panel" action="https://formsubmit.co/your-email@example.com" method="POST" novalidate>
+                <input type="hidden" name="_subject" value="New commission inquiry — Sam’s Art Archive">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="true">
                 <div class="form-field">
                   <label for="customer-name">Your name <span aria-hidden="true">*</span></label>
                   <input id="customer-name" name="customerName" type="text" autocomplete="name" required minlength="2">
@@ -121,9 +128,10 @@
                   <input id="terms-confirm" name="termsConfirm" type="checkbox" required>
                   <label for="terms-confirm">I understand this is an inquiry and not a confirmed commission. <span aria-hidden="true">*</span></label>
                 </div>
-                <button class="button-link form-submit" type="submit">Validate inquiry</button>
+                <button class="button-link form-submit" type="submit">Send commission inquiry</button>
                 <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
               </form>
+              <p class="form-help">Form setup required before launch: replace the example email in the form action with your own email address, publish the site, and complete FormSubmit’s one-time email activation.</p>
             </div>
           </article>
         </section>
